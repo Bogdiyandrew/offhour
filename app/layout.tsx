@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -19,10 +19,38 @@ const display = Barlow_Condensed({
   variable: "--font-display",
 });
 
+const DESCRIPTION =
+  "Casio G-Shock GA-2100 originale, montate manual în carcase și brățări din oțel inoxidabil cu finisaj frosted.";
+
 export const metadata: Metadata = {
-  title: "OFF HOUR | Custom Frosted G-Shock",
-  description:
-    "Casio G-Shock GA-2100 originale, montate manual în carcase și brățări din oțel inoxidabil cu finisaj frosted.",
+  // adresa de baza: din ea se construiesc linkurile absolute (imaginea OG, canonical)
+  metadataBase: new URL("https://offhour.ro"),
+  title: {
+    default: "OFF HOUR | Custom Frosted G-Shock",
+    template: "%s | OFF HOUR", // paginile scriu doar "Despre noi", restul se adauga singur
+  },
+  description: DESCRIPTION,
+  applicationName: "Off Hour",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ro_RO",
+    siteName: "Off Hour",
+    url: "/",
+    title: "OFF HOUR | Custom Frosted G-Shock",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OFF HOUR | Custom Frosted G-Shock",
+    description: DESCRIPTION,
+  },
+};
+
+// Culoarea barei browserului pe telefon (Safari, Chrome) = fundalul site-ului
+export const viewport: Viewport = {
+  themeColor: "#0E1013",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -31,12 +59,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-        <html lang="ro" className="dark">
+    <html lang="ro" className="dark">
       <body
         className={`${inter.variable} ${spaceGrotesk.variable} ${display.variable} font-sans bg-zinc-950 text-zinc-100 antialiased`}
       >
         <SmoothScroll>{children}</SmoothScroll>
-                <div
+        <div
           aria-hidden
           className="pointer-events-none fixed inset-0 z-[70] opacity-[0.045] mix-blend-screen [background-image:url(/grain.svg)] [background-size:180px]"
         />

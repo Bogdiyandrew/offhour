@@ -9,7 +9,8 @@ import Footer from "@/components/Footer";
 import { CITY, EMAIL, HANDLE, INSTAGRAM, TIKTOK } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact | OFF HOUR",
+  title: "Contact",
+    alternates: { canonical: "/contact" },
   description: "Comenzi și întrebări despre ceasurile Off Hour, pe Instagram sau TikTok.",
 };
 

@@ -12,7 +12,8 @@ import SiteLink from "@/components/SiteLink";
 import { CITY } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Despre noi | OFF HOUR",
+  title: "Despre noi",
+    alternates: { canonical: "/despre" },
   description: `Off Hour a început cu un singur G-Shock, făcut pentru uz propriu, în ${CITY}. Acum fiecare ceas e montat de mână, unul câte unul.`,
 };
 
