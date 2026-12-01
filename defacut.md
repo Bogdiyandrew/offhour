@@ -1,5 +1,3 @@
-pe telefon textul trebuie refacut ca se vede peste curea si trebuie facut screenshot si pus pe claude
-
 implementare video 
 
 

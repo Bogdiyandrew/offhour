@@ -8,7 +8,7 @@
  * Cine are "reduce motion" vede direct tot, fara animatii.
  */
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,6 +31,43 @@ const LINES = [
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
+
+  // Ingheata inaltimea hero-ului in pixeli. Unele browsere de pe iPhone (Google, Chrome,
+  // Instagram) recalculeaza svh/lvh la fiecare aparitie a barei de jos, iar pagina sare.
+  // Masuram o singura data; refacem doar cand se schimba latimea (rotire telefon).
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let width = window.innerWidth;
+
+    const measure = () => {
+      const probe = document.createElement("div");
+      probe.style.cssText =
+        "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
+      document.body.appendChild(probe);
+      const lvh = probe.offsetHeight;
+      probe.style.height = "100svh";
+      const svh = probe.offsetHeight;
+      probe.remove();
+
+      el.style.setProperty("--hero-h", `${lvh}px`);
+      el.style.setProperty("--hero-gap", `${Math.max(0, lvh - svh)}px`);
+      el.style.setProperty("--hero-svh", `${svh}px`);
+      el.dataset.short = svh < 700 && window.innerWidth < 1024 ? "1" : "0";
+    };
+
+    measure();
+    ScrollTrigger.refresh();
+
+    const onResize = () => {
+      if (window.innerWidth === width) return; // doar bara browserului: ignoram
+      width = window.innerWidth;
+      measure();
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useGSAP(
     () => {
@@ -67,7 +104,7 @@ export default function Hero() {
             y: -60,
             ease: "none",
             immediateRender: false,
-            scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: true },
+            scrollTrigger: { trigger: root.current, start: "15% top", end: "70% top", scrub: true },
           },
         );
 
@@ -85,7 +122,11 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} className="relative isolate flex min-h-[100lvh] items-end overflow-hidden bg-black">
+    <section
+      ref={root}
+      data-hero
+      className="group relative isolate flex min-h-[var(--hero-h,100lvh)] items-end overflow-hidden bg-black"
+    >
       {/* Poza: pe desktop impinsa spre dreapta, ca titlul sa nu cada peste cadran.
           Doua straturi: unul pentru intrare (photo), unul pentru zoom-ul la scroll (zoom). */}
       <div
@@ -114,16 +155,16 @@ export default function Hero() {
       <div data-hero-fade className="w-full">
         <div
           data-hero-content
-          className="invisible mx-auto w-full max-w-7xl px-6 pb-[calc(2rem+100lvh-100svh)] pt-28 lg:px-8 lg:pb-28 lg:pt-36"
+          className="invisible mx-auto w-full max-w-7xl px-6 pb-[calc(2rem+var(--hero-gap,0px))] pt-28 lg:px-8 lg:pb-28 lg:pt-36"
         >
           <p
             data-hero-eyebrow
-            className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white sm:block"
+            className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white/70 sm:block"
           >
             {COPY.eyebrow}
           </p>
 
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,min(13.5vw,7.2svh),4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,min(13.5vw,calc(var(--hero-svh,100svh)*0.072)),4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
             {LINES.map((l, i) => (
               // Masca: fiecare rand urca din spatele ei. Padding-ul lasa loc pentru Î, Ă si virgula de la Ș.
               <span
@@ -138,7 +179,8 @@ export default function Hero() {
           </h1>
 
           <div className="mt-8 max-w-lg lg:mt-10">
-            <p data-hero-sub className="text-base leading-relaxed text-white/75 [@media(max-height:700px)_and_(max-width:1023px)]:hidden">
+            {/* ascuns pe ecranele scurte de telefon (in-app browsere), ca titlul sa nu urce peste ceas */}
+            <p data-hero-sub className="text-base leading-relaxed text-white/75 group-data-[short=1]:hidden">
               {COPY.sub}
             </p>
             <div data-hero-cta>
