@@ -1,10 +1,6 @@
 implementare video 
 
 
-Pagina 404
-
-seo de facut
-sitemap
 index la site tot ce trebuie
 
 de verificat daca apare ca plateste la livrare ceva sau nu pentru ca in contact am pus ca cer avans 50 de lei
@@ -14,8 +10,12 @@ de refacut povestea la sectiunea "despre"
 eu spun ca pun la oameni direct marimea ceasului la mana dar defapt cum o fac eu ca sa trimit direct cu marimea potrivita
 
 
-- Meta / OG image: imaginea care apare când dai link-ul pe Instagram sau WhatsApp. Acum o să arate gol sau urât.
-- Animații pe celelalte secțiuni, dar puține. Poza de la produs poate apărea cu un reveal, iar slider-ul de la Atelier poate face un mic „hint” singur prima dată. Nu fade-up peste tot, că arată a template.
+
+
 - Prețul mutat în lib/site.ts, ca să îl schimbi dintr-un singur loc.
 
 
+
+
+
+O pagină separată de produs (offhour.ro/nightfall-edition) are sens abia când ai 2-3 modele. Atunci fiecare primește pagina lui, URL-ul lui și locul lui în sitemap. Acum, cu un singur ceas, ar fi o pagină în plus fără niciun câștig.

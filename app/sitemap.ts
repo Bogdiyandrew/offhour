@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://offhour.ro";
-
+const BASE = "https://www.offhour.ro";
 // Lista paginilor pentru Google. Cand adaugi o pagina noua, o pui si aici.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

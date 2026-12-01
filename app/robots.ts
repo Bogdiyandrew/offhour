@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://offhour.ro/sitemap.xml",
-    host: "https://offhour.ro",
+    sitemap: "https://www.offhour.ro/sitemap.xml",
+    host: "https://www.offhour.ro",
   };
 }

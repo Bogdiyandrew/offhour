@@ -24,7 +24,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   // adresa de baza: din ea se construiesc linkurile absolute (imaginea OG, canonical)
-  metadataBase: new URL("https://offhour.ro"),
+    metadataBase: new URL("https://www.offhour.ro"),
   title: {
     default: "OFF HOUR | Custom Frosted G-Shock",
     template: "%s | OFF HOUR", // paginile scriu doar "Despre noi", restul se adauga singur
