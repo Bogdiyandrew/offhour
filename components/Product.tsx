@@ -19,6 +19,8 @@ gsap.registerPlugin(useGSAP);
 const PRODUCT = {
   name: "Nightfall Edition",
   price: "1.299 lei",
+  priceValue: 1299, // acelasi pret, ca numar, pentru Google
+  inStock: true, // TODO: false cand se vinde
   stock: "O singură bucată disponibilă", // TODO: actualizeaza cand se vinde
   intro:
     "Complet negru: carcasă, brățară și cadran. Oțelul e sablat fin, așa că nu face reflexii. De la distanță pare mat și discret, iar de aproape vezi granulația pe fiecare za.",
@@ -63,6 +65,26 @@ const DETAILS = [
     ],
   },
 ];
+
+// Date structurate pentru Google (JSON-LD): invizibile pe pagina, ii spun lui Google
+// ca aici e un produs, cat costa si daca e in stoc.
+const SITE = "https://www.offhour.ro";
+const PRODUCT_LD = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `Off Hour ${PRODUCT.name}`,
+  description: `Casio G-Shock GA-2100 original, cu carcasă și brățară din oțel inoxidabil cu finisaj frosted negru. ${PRODUCT.intro}`,
+  image: PHOTOS.map((p) => `${SITE}${p.src}`),
+  brand: { "@type": "Brand", name: "Off Hour" },
+  offers: {
+    "@type": "Offer",
+    url: `${SITE}/#colectie`,
+    price: PRODUCT.priceValue,
+    priceCurrency: "RON",
+    availability: PRODUCT.inStock ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+    itemCondition: "https://schema.org/NewCondition",
+  },
+};
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -130,6 +152,13 @@ export default function Product() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_70%_at_20%_45%,rgba(120,140,170,0.06),transparent_70%)]" />
         <div className="absolute inset-0 opacity-[0.09] mix-blend-overlay bg-[url(/grain.svg)] bg-size-[180px]" />
       </div>
+
+      {/* Date pentru Google, nu se vad pe pagina */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_LD).replace(/</g, "\\u003c") }}
+      />
+
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Galerie */}
         <div className="lg:col-span-7">
@@ -144,13 +173,13 @@ export default function Product() {
                 transition={{ duration: 0.6, ease: EASE }}
               >
                 <Image
-                 src={PHOTOS[active].src}
-                 alt={PHOTOS[active].alt}
-                 fill
-                 sizes="(min-width: 1024px) 56vw, 100vw"
-                 className="object-cover"
-                 loading="eager"
-                  />
+                  src={PHOTOS[active].src}
+                  alt={PHOTOS[active].alt}
+                  fill
+                  sizes="(min-width: 1024px) 56vw, 100vw"
+                  className="object-cover"
+                  loading="eager"
+                />
               </motion.div>
             </AnimatePresence>
           </div>
