@@ -62,7 +62,7 @@ export default function Faq() {
   return (
     <section id="faq" className="scroll-mt-20 border-t border-white/10 bg-zinc-950 py-20 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:col-span-4">
+        <h2 className="font-(family-name:--font-display) text-[clamp(2.75rem,5.5vw,4.75rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:col-span-4">
           Întrebări
         </h2>
 

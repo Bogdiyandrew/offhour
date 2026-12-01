@@ -1,11 +1,6 @@
-import ScrollLink from "@/components/ScrollLink";
-import { HANDLE, INSTAGRAM, TIKTOK } from "@/lib/site";
-
-const NAV = [
-  { id: "colectie", label: "Nightfall Edition" },
-  { id: "atelier", label: "Original vs. custom" },
-  { id: "faq", label: "Întrebări" },
-];
+import SiteLink from "@/components/SiteLink";
+import FooterWordmark from "@/components/FooterWordmark";
+import { HANDLE, INSTAGRAM, NAV, TIKTOK } from "@/lib/site";
 
 const SOCIAL = [
   { href: INSTAGRAM, label: "Instagram" },
@@ -20,13 +15,13 @@ export default function Footer() {
           <nav aria-label="Secțiuni" className="lg:col-span-4">
             <ul className="space-y-3 text-sm">
               {NAV.map((n) => (
-                <li key={n.id}>
-                  <ScrollLink
-                    to={n.id}
+                <li key={n.href}>
+                  <SiteLink
+                    href={n.href}
                     className="text-white/60 transition hover:text-white focus-visible:text-white focus-visible:underline"
                   >
                     {n.label}
-                  </ScrollLink>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -54,18 +49,13 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-10 flex items-center justify-between border-t border-white/10 py-6 text-xs text-white/40">
+        <div className="mt-16 border-t border-white/10 py-6 text-xs text-white/40">
           <span>© 2026 Off Hour</span>
         </div>
       </div>
 
-      {/* Numele brandului, cat tot ecranul, taiat jos */}
-      <p
-        aria-hidden
-        className="-mb-[0.04em] select-none whitespace-nowrap text-center font-[family-name:var(--font-display)] text-[25vw] font-bold uppercase leading-[0.8] tracking-tight text-white/[0.07]"
-      >
-        Off Hour
-      </p>
+      {/* Numele brandului, cat tot ecranul, taiat jos. Literele urca cand ajungi aici. */}
+      <FooterWordmark text="Off Hour" />
     </footer>
   );
 }

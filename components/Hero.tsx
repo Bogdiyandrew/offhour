@@ -6,11 +6,6 @@
  *     apoi textul si butonul.
  *  2. La scroll: poza se mareste putin, iar textul se estompeaza si urca.
  * Cine are "reduce motion" vede direct tot, fara animatii.
- *
- * SETUP:
- * 1. app/layout.tsx: Barlow_Condensed cu subsets ["latin", "latin-ext"] si variable "--font-display".
- * 2. public/hero-watch.jpg = ceas-prezentare-v4.jpg
- * Headerul e fixed si transparent, deci hero-ul ocupa tot ecranul si trece pe sub el.
  */
 
 import { useRef } from "react";
@@ -27,7 +22,7 @@ const COPY = {
   sub: "Un G-Shock original, îmbrăcat în carcasă și brățară de oțel cu finisaj frosted.",
 };
 
-// Fiecare rand al titlului, pe rand. dim = gri, restul alb plin.
+// Fiecare rand al titlului, pe rand. white = alb plin, restul gri.
 const LINES = [
   { text: "Primul lucru", dim: false },
   { text: "pe care îl", dim: true },
@@ -51,18 +46,34 @@ export default function Hero() {
           .from("[data-hero-sub]", { autoAlpha: 0, y: 16, duration: 1 }, 0.85)
           .from("[data-hero-cta]", { autoAlpha: 0, y: 16, duration: 1 }, 0.95);
 
-        // 2. Scroll: poza se apropie, textul pleaca
-        gsap.to("[data-hero-zoom]", {
-          scale: 1.12,
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-        });
-        gsap.to("[data-hero-content]", {
-          autoAlpha: 0,
-          y: -60,
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: true },
-        });
+        // 2. Scroll: poza se apropie, textul pleaca.
+        // fromTo cu valori de start explicite: daca pagina se incarca deja scrollata
+        // (ex. /#colectie), GSAP nu mai ia textul ascuns ca punct de plecare.
+        gsap.fromTo(
+          "[data-hero-zoom]",
+          { scale: 1 },
+          {
+            scale: 1.12,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+          },
+        );
+        gsap.fromTo(
+          "[data-hero-fade]",
+          { autoAlpha: 1, y: 0 },
+          {
+            autoAlpha: 0,
+            y: -60,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: true },
+          },
+        );
+
+        // recalculeaza pozitiile dupa ce s-a terminat scroll-ul spre #ancora
+        const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => cancelAnimationFrame(id);
       });
 
       // Fara animatii: arata tot imediat
@@ -98,43 +109,46 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 hidden lg:block bg-[linear-gradient(to_right,#0E1013_26%,rgba(14,16,19,0.8)_36%,rgba(14,16,19,0.1)_60%,rgba(14,16,19,0.3)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/3 lg:block bg-gradient-to-t from-black to-transparent" />
 
-      {/* invisible pana porneste animatia, ca sa nu clipeasca textul la incarcare */}
-      <div
-        data-hero-content
-        className="invisible mx-auto w-full max-w-7xl px-6 pb-8 pt-28 lg:px-8 lg:pb-28 lg:pt-36"
-      >
-        <p
-          data-hero-eyebrow
-          className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white/70 sm:block"
+      {/* fade = doar pentru scroll. content = doar pentru intrare (invisible pana porneste,
+          ca sa nu clipeasca). Separate, ca sa nu se bata cap in cap cele doua animatii. */}
+      <div data-hero-fade className="w-full">
+        <div
+          data-hero-content
+          className="invisible mx-auto w-full max-w-7xl px-6 pb-8 pt-28 lg:px-8 lg:pb-28 lg:pt-36"
         >
-          {COPY.eyebrow}
-        </p>
-
-        <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.6rem,13.5vw,4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
-          {LINES.map((l, i) => (
-            // Masca: fiecare rand urca din spatele ei. Padding-ul lasa loc pentru Î, Ă si virgula de la Ș.
-            <span
-              key={l.text}
-              className={`-my-[0.14em] block overflow-hidden py-[0.14em] ${i === 1 ? "mt-[0.12em]" : ""}`}
-            >
-              <span data-hero-line className={`block whitespace-nowrap ${l.dim ? "text-white/40" : ""}`}>
-                {l.text}
-              </span>
-            </span>
-          ))}
-        </h1>
-
-        <div className="mt-8 max-w-lg lg:mt-10">
-          <p data-hero-sub className="text-base leading-relaxed text-white/75">
-            {COPY.sub}
+          <p
+            data-hero-eyebrow
+            className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white sm:block"
+          >
+            {COPY.eyebrow}
           </p>
-          <div data-hero-cta>
-            <ScrollLink
-              to="colectie"
-              className="mt-6 inline-flex w-full justify-center bg-white px-10 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black transition duration-300 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
-            >
-              Vezi ceasul
-            </ScrollLink>
+
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.6rem,13.5vw,4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
+            {LINES.map((l, i) => (
+              // Masca: fiecare rand urca din spatele ei. Padding-ul lasa loc pentru Î, Ă si virgula de la Ș.
+              <span
+                key={l.text}
+                className={`-my-[0.14em] block overflow-hidden py-[0.14em] ${i === 1 ? "mt-[0.12em]" : ""}`}
+              >
+                <span data-hero-line className={`block whitespace-nowrap ${l.dim ? "text-white/40" : ""}`}>
+                  {l.text}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <div className="mt-8 max-w-lg lg:mt-10">
+            <p data-hero-sub className="text-base leading-relaxed text-white/75">
+              {COPY.sub}
+            </p>
+            <div data-hero-cta>
+              <ScrollLink
+                to="colectie"
+                className="mt-6 inline-flex w-full justify-center bg-white px-10 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black transition duration-300 hover:bg-sodium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
+              >
+                Vezi ceasul
+              </ScrollLink>
+            </div>
           </div>
         </div>
       </div>

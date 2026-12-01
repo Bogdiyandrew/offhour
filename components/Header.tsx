@@ -2,37 +2,30 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import ScrollLink from "@/components/ScrollLink";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { INSTAGRAM } from "@/lib/site";
-import Logo from "@/components/Logo";
 import { useLenis } from "lenis/react";
-
-// Pe desktop: LEFT in stanga logo-ului, RIGHT in dreapta. Pe mobil apar toate in meniu.
-// "despre" e sectiunea "Despre noi", pe care o facem mai tarziu.
-// Pana exista un element cu id="despre", linkul nu face nimic.
-const LEFT = [
-  { id: "colectie", label: "Colectie" },
-  { id: "despre", label: "Despre noi" },
-  { id: "contact", label: "Contact" },
-];
-const RIGHT = [
-  { id: "atelier", label: "Original vs. custom" },
-  { id: "faq", label: "Întrebări" },
-];
-const NAV = [...LEFT, ...RIGHT];
+import SiteLink from "@/components/SiteLink";
+import Logo from "@/components/Logo";
+import { INSTAGRAM, NAV, NAV_LEFT, NAV_RIGHT } from "@/lib/site";
 
 const ORDER = INSTAGRAM;
 
+type Item = { href: string; label: string };
+
 export default function Header() {
   const reduce = useReducedMotion();
+  const pathname = usePathname();
+  const lenis = useLenis();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const [section, setSection] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-   const lenis = useLenis();
   useEffect(() => setMounted(true), []);
+
+  // Inchide meniul de pe mobil cand se schimba pagina
+  useEffect(() => setOpen(false), [pathname]);
 
   // Fundal dupa ce incepi sa derulezi; ascuns cand cobori, inapoi cand urci.
   useEffect(() => {
@@ -55,27 +48,29 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
-  // Sectiunea vizibila acum.
+  // Pe prima pagina: ce sectiune e pe ecran acum.
   useEffect(() => {
-    const els = NAV.map((n) => document.getElementById(n.id)).filter(
-      Boolean,
-    ) as HTMLElement[];
+    setSection(null);
+    if (pathname !== "/") return;
+    const els = NAV.filter((n) => n.href.startsWith("/#"))
+      .map((n) => document.getElementById(n.href.slice(2)))
+      .filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
         const vis = entries.filter((e) => e.isIntersecting);
-        if (vis.length) setActive(vis[0].target.id);
-        else if (window.scrollY < window.innerHeight * 0.5) setActive(null);
+        if (vis.length) setSection(vis[0].target.id);
+        else if (window.scrollY < window.innerHeight * 0.5) setSection(null);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Meniul de pe mobil: blocheaza derularea si se inchide cu Escape.
-    useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
     lenis?.stop();
@@ -87,6 +82,10 @@ export default function Header() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open, lenis]);
+
+  // Activ = sectiunea de pe ecran (pe prima pagina) sau pagina pe care esti.
+  const isActive = (href: string) =>
+    href.startsWith("/#") ? pathname === "/" && section === href.slice(2) : pathname === href;
 
   const solid = scrolled || open;
 
@@ -109,15 +108,15 @@ export default function Header() {
         <div className="relative z-10 mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
           {/* Stanga: linkuri pe desktop, nimic pe mobil */}
           <nav aria-label="Principal stânga" className="hidden lg:block">
-            <NavList items={LEFT} active={active} reduce={reduce} />
+            <NavList items={NAV_LEFT} isActive={isActive} reduce={reduce} />
           </nav>
 
           {/* Centru: logo + nume */}
-          <ScrollLink
-            to="top"
+          <SiteLink
+            href="/"
             onClick={() => setOpen(false)}
             className="flex items-center gap-3 justify-self-center outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-            aria-label="Off Hour, înapoi sus"
+            aria-label="Off Hour, prima pagină"
           >
             <Logo className="h-7 w-auto text-white" />
             <span
@@ -126,12 +125,12 @@ export default function Header() {
             >
               Off Hour
             </span>
-          </ScrollLink>
+          </SiteLink>
 
           {/* Dreapta: linkuri + Comandă pe desktop, meniul pe mobil */}
           <div className="flex items-center justify-end gap-3">
             <nav aria-label="Principal dreapta" className="hidden lg:block">
-              <NavList items={RIGHT} active={active} reduce={reduce} />
+              <NavList items={NAV_RIGHT} isActive={isActive} reduce={reduce} />
             </nav>
             <a
               href={ORDER}
@@ -178,7 +177,7 @@ export default function Header() {
                   <ul className="divide-y divide-white/10 border-y border-white/10">
                     {NAV.map((n, i) => (
                       <motion.li
-                        key={n.id}
+                        key={n.href}
                         initial={{ opacity: 0, y: reduce ? 0 : 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
@@ -187,15 +186,15 @@ export default function Header() {
                           ease: [0.22, 1, 0.36, 1],
                         }}
                       >
-                        <ScrollLink
-                          to={n.id}
+                        <SiteLink
+                          href={n.href}
                           onClick={() => setOpen(false)}
                           className={`block py-4 font-[family-name:var(--font-display)] text-[2.75rem] font-bold uppercase leading-none tracking-tight outline-none focus-visible:underline ${
-                            active === n.id ? "text-white" : "text-white/45"
+                            isActive(n.href) ? "text-white" : "text-white/45"
                           }`}
                         >
                           {n.label}
-                        </ScrollLink>
+                        </SiteLink>
                       </motion.li>
                     ))}
                   </ul>
@@ -219,32 +218,32 @@ export default function Header() {
   );
 }
 
-/** Lista de linkuri de pe desktop, cu linia sodium sub sectiunea activa. */
+/** Lista de linkuri de pe desktop, cu linia sodium sub sectiunea sau pagina activa. */
 function NavList({
   items,
-  active,
+  isActive,
   reduce,
 }: {
-  items: { id: string; label: string }[];
-  active: string | null;
+  items: Item[];
+  isActive: (href: string) => boolean;
   reduce: boolean | null;
 }) {
   return (
     <ul className="flex items-center gap-1">
       {items.map((n) => {
-        const isActive = active === n.id;
+        const active = isActive(n.href);
         return (
-          <li key={n.id} className="relative">
-            <ScrollLink
-              to={n.id}
-              aria-current={isActive ? "true" : undefined}
+          <li key={n.href} className="relative">
+            <SiteLink
+              href={n.href}
+              aria-current={active ? "page" : undefined}
               className={`block whitespace-nowrap px-4 py-2 text-sm outline-none transition-colors focus-visible:text-white focus-visible:underline ${
-                isActive ? "text-white" : "text-white/80 hover:text-white"
+                active ? "text-white" : "text-white/80 hover:text-white"
               }`}
             >
               {n.label}
-            </ScrollLink>
-            {isActive && (
+            </SiteLink>
+            {active && (
               <motion.span
                 layoutId="nav-active"
                 className="absolute inset-x-4 -bottom-0.5 h-0.5 bg-sodium"

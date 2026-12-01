@@ -36,6 +36,10 @@ export default function RootLayout({
         className={`${inter.variable} ${spaceGrotesk.variable} ${display.variable} font-sans bg-zinc-950 text-zinc-100 antialiased`}
       >
         <SmoothScroll>{children}</SmoothScroll>
+                <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 z-[70] opacity-[0.045] mix-blend-screen [background-image:url(/grain.svg)] [background-size:180px]"
+        />
       </body>
     </html>
   );
