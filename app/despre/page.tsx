@@ -28,7 +28,7 @@ const STEPS = [
   },
   {
     title: "Pleacă doar dacă l-aș purta eu",
-    body: "Verific fiecare buton și fiecare funcție, reglez brățara pe încheietura ta și abia apoi îl împachetez.",
+    body: "Verific fiecare buton și fiecare funcție înainte să-l împachetez. Dacă îmi spui cât are încheietura ta, scurtez brățara înainte să-l trimit. Dacă nu, primești în cutie o șurubelniță și o scurtezi singur în două minute.",
   },
 ];
 
@@ -89,9 +89,7 @@ export default function DesprePage() {
             </h2>
             <div className="max-w-[56ch] space-y-5 text-base leading-relaxed text-white/75 lg:col-span-6 lg:col-start-7 lg:pt-3">
               <p>
-                „Off hours” înseamnă orele de după program. Ziua de muncă aparține altcuiva, dar
-                timpul de după ea e singurul care e cu adevărat al tău: drumul spre casă, seara în
-                oraș, mașina parcată sub un felinar.
+                „Off hours” înseamnă orele de după program. Ziua de muncă aparține altcuiva, dar timpul de după ea e singurul care e cu adevărat al tău: drumul spre casă, o ieșire în oraș, o tură cu mașina noaptea...
               </p>
               <p>
                 Ceasurile astea sunt făcute pentru orele alea. Nu ca să afli cât e ceasul, pentru

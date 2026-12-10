@@ -70,6 +70,7 @@ const DETAILS = [
     body: [
       "Ceasul Nightfall Edition, asamblat și reglat pe mărimea ta.",
       "Cutia originală Casio G-Shock, cardurile de garanție și manualul.",
+      "O șurubelniță pentru scos zalele, ca să reglezi brățara pe mâna ta.",
     ],
   },
   {

@@ -11,7 +11,7 @@ eu spun ca pun la oameni direct marimea ceasului la mana dar defapt cum o fac eu
 
 
 
-
+in alte tari ce fac cu avansul daca eu trimit catre alte tari 
 
 
 DE FACUT IN LIMBA ENGLEZA SI PLUS DE TESTAT CU VPN SI PLUS DE luat cumva datele de la cel care intra sa vada din ce locatie vine astfel incat sa il redirectioneze pe en
@@ -28,5 +28,5 @@ DE FACUT IN LIMBA ENGLEZA SI PLUS DE TESTAT CU VPN SI PLUS DE luat cumva datele 
 
 linkul offhour.ro în bio pe Instagram și TikTok;
 TODO-urile: diametrul, livrarea, avansul, garanția;
-citatul de la Emerson;
+DONE citatul de la Emerson; 
 testul final pe telefon (Safari, Chrome, Instagram), inclusiv butonul „Comandă ceasul” care te duce în DM.

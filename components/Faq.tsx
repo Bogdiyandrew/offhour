@@ -31,7 +31,7 @@ const FAQ: { q: string; a: string[] }[] = [
     q: "Se potrivește pe încheietura mea?",
     a: [
       // TODO: completeaza circumferinta minima si maxima reala
-      "Brățara se scurtează scoțând zale. Când comanzi, îmi spui circumferința încheieturii (o măsori cu un fir de ață și o riglă) și îl trimit gata reglat.",
+      "Brățara se scurtează scoțând zale. Când comanzi, îmi spui circumferința încheieturii și îl trimit gata reglat.",
       "În cutie ai și cheița, dacă vrei să-l ajustezi mai târziu.",
     ],
   },
