@@ -4,11 +4,11 @@
 - Sectiunea de produs (#colectie).
 - Animatie doar pe titlu (o singura data, cand ajunge pe ecran, inclusiv dupa refresh
   pe /#colectie): literele urca din masca, apoi trece peste ele o lumina sodium.
-- Pozele: public/nightfall/01-cadran.jpg ... 05-capac-spate.jpg (toate 4:5).
+- Pozele si clipul: public/nightfall/ (toate 4:5). Clipul are varianta 1080 (desktop) si 720 (telefon).
 - Tot ce e marcat TODO trebuie verificat de tine inainte sa fie pus live.
  */
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
@@ -27,11 +27,31 @@ const PRODUCT = {
 };
 
 const PHOTOS = [
+  { src: "/nightfall/06-intuneric.jpg", alt: "Nightfall Edition în întuneric, cu limbile luminescente verzi" },
   { src: "/nightfall/02-pe-mana.jpg", alt: "Nightfall Edition purtat la mână, în mașină" },
   { src: "/nightfall/03-bratara.jpg", alt: "Brățara din oțel frosted și închizătoarea ascunsă" },
   { src: "/nightfall/04-set-complet.jpg", alt: "Ceasul în cutia originală Casio, cu cardurile de garanție și manualul" },
   { src: "/nightfall/05-capac-spate.jpg", alt: "Capacul din spate original Casio GA-2100, cu gravura modulului 5611" },
 ];
+
+type Video = { src: string; srcMobile: string; poster: string; alt: string };
+
+// Clipul din galerie. Pe telefon se incarca varianta de 720p (mai usoara).
+const VIDEO: Video = {
+  src: "/nightfall/wrist-1080.mp4",
+  srcMobile: "/nightfall/wrist-720.mp4",
+  poster: "/nightfall/wrist-poster.jpg",
+  alt: "Nightfall Edition la încheietură, rotit ca să se vadă brățara și închizătoarea",
+};
+
+// Ordinea din galerie = ordinea in care ruleaza singura: clipul -> pozele -> de la capat.
+type Media = ({ type: "image" } & (typeof PHOTOS)[number]) | ({ type: "video" } & Video);
+const MEDIA: Media[] = [
+  { type: "video", ...VIDEO },
+  ...PHOTOS.map((p) => ({ type: "image" as const, ...p })),
+];
+
+const PHOTO_MS = 4000; // cat sta fiecare poza cand galeria merge singura
 
 const SPECS = [
   { label: "Modul", value: "Casio G-Shock GA-2100 original (5611)" },
@@ -86,11 +106,7 @@ const PRODUCT_LD = {
   },
 };
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
 export default function Product() {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
   const order = INSTAGRAM_DM;
   const section = useRef<HTMLElement>(null);
 
@@ -162,44 +178,7 @@ export default function Product() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Galerie */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-4/5 overflow-hidden bg-zinc-950">
-            <AnimatePresence initial={false} mode="popLayout">
-              <motion.div
-                key={active}
-                className="absolute inset-0"
-                initial={{ opacity: 0, scale: reduce ? 1 : 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-              >
-                <Image
-                  src={PHOTOS[active].src}
-                  alt={PHOTOS[active].alt}
-                  fill
-                  sizes="(min-width: 1024px) 56vw, 100vw"
-                  className="object-cover"
-                  loading="eager"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-3 grid grid-cols-5 gap-3" role="group" aria-label="Alege fotografia">
-            {PHOTOS.map((p, i) => (
-              <button
-                key={p.src}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-label={p.alt}
-                aria-pressed={i === active}
-                className={`relative aspect-4/5 overflow-hidden outline-none transition focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
-                  i === active ? "opacity-100 ring-1 ring-white" : "opacity-40 hover:opacity-80"
-                }`}
-              >
-                <Image src={p.src} alt="" fill sizes="12vw" loading="eager" className="object-cover" />
-              </button>
-            ))}
-          </div>
+          <Gallery />
         </div>
 
         {/* Informatii */}
@@ -314,5 +293,206 @@ function ProductTitle({ text }: { text: string }) {
         ))}
       </span>
     </h2>
+  );
+}
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/**
+ * Galeria care merge singura: clipul -> pozele (cate 4s) -> de la capat.
+ * - Trecerea intre ele: noul cadru "acopera" vechiul de jos in sus (wipe).
+ * - Sub thumbnail-ul activ, o bara sodium arata cat mai e pana la urmatorul.
+ * - Cand omul apasa pe un thumbnail, galeria se opreste si ramane la alegerea lui.
+ * - Merge doar cat e pe ecran; cu "reduce motion" nu merge singura deloc.
+ */
+function Gallery() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const [inView, setInView] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  const playing = auto && !reduce;
+  const item = MEDIA[active];
+  const next = () => setActive((i) => (i + 1) % MEDIA.length);
+
+  // indexul curent, citit din callback-uri (clipul vechi care iese nu are voie sa schimbe slide-ul)
+  const activeRef = useRef(active);
+  activeRef.current = active;
+
+  // clipul curent se inregistreaza aici, ca bara de progres sa-i citeasca timpul
+  const register = useCallback((el: HTMLVideoElement, on: boolean) => {
+    if (on) video.current = el;
+    else if (video.current === el) video.current = null;
+  }, []);
+
+  // galeria e pe ecran?
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // pozele: trec la urmatoarea dupa PHOTO_MS. Clipul trece singur cand se termina (onEnded).
+  // In acelasi loc, bara de progres se actualizeaza la fiecare frame.
+  useEffect(() => {
+    if (!playing || !inView) return;
+    const start = performance.now();
+    let raf = 0;
+    const tick = () => {
+      let p = 0;
+      if (item.type === "image") {
+        p = (performance.now() - start) / PHOTO_MS;
+        if (p >= 1) return next();
+      } else if (video.current?.duration) {
+        p = video.current.currentTime / video.current.duration;
+      }
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(p, 1)})`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active, playing, inView, item.type]);
+
+  const pick = (i: number) => {
+    setAuto(false);
+    setActive(i);
+  };
+
+  return (
+    <>
+      <div ref={frame} className="relative aspect-4/5 overflow-hidden bg-zinc-950">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={active}
+            className="absolute inset-0"
+            initial={reduce ? { opacity: 0 } : { clipPath: "inset(100% 0% 0% 0%)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
+            // cel vechi ramane dedesubt pana il acopera complet cel nou
+            exit={{ opacity: 0, transition: { duration: 0, delay: 0.9 } }}
+            transition={{ duration: 0.9, ease: EASE }}
+          >
+            {item.type === "video" ? (
+              <GalleryVideo
+                video={item}
+                playing={playing ? inView : null}
+                onEnded={() => {
+                  if (activeRef.current === MEDIA.indexOf(item)) next();
+                }}
+                register={register}
+                still={!!reduce}
+              />
+            ) : (
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                className="object-cover"
+                loading="eager"
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+            <div className="mt-3 grid grid-cols-6 gap-2 sm:gap-3" role="group" aria-label="Alege fotografia sau clipul">
+        {MEDIA.map((m, i) => (
+          <button
+            key={m.src}
+            type="button"
+            onClick={() => pick(i)}
+            aria-label={m.type === "video" ? `Clip: ${m.alt}` : m.alt}
+            aria-pressed={i === active}
+            className={`relative aspect-4/5 overflow-hidden outline-none transition focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+              i === active ? "opacity-100 ring-1 ring-white" : "opacity-40 hover:opacity-80"
+            }`}
+          >
+            <Image
+              src={m.type === "video" ? m.poster : m.src}
+              alt=""
+              fill
+              sizes="12vw"
+              loading="eager"
+              className="object-cover"
+            />
+            {m.type === "video" && (
+              // semn de "clip": triunghi mic in colt
+              <span aria-hidden className="absolute bottom-1 left-1 flex h-5 w-5 items-center justify-center bg-black/70">
+                <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" className="ml-px text-white">
+                  <path d="M0 0l8 4.5L0 9z" />
+                </svg>
+              </span>
+            )}
+            {/* bara de progres, doar pe cel activ si doar cat galeria merge singura */}
+            {playing && i === active && (
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-white/20">
+                <span ref={bar} className="block h-full origin-left scale-x-0 bg-sodium" />
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/**
+ * Clip din galerie, mut, fara bara de control.
+ * - muted se pune si din JS: React nu scrie atributul in HTML, iar fara el iPhone nu porneste clipul.
+ */
+function GalleryVideo({
+  video,
+  playing,
+  onEnded,
+  register,
+  still,
+}: {
+  video: Video;
+  playing: boolean | null; // null = galeria nu merge singura (omul a ales clipul sau reduce motion)
+  onEnded: () => void;
+  register: (el: HTMLVideoElement, on: boolean) => void;
+  still: boolean; // reduce motion: nu porneste singur, are butoane de control
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const manual = playing === null;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.muted = true;
+    register(el, true);
+    return () => register(el, false);
+  }, [register]);
+
+  // in modul automat: porneste/opreste dupa cum galeria e sau nu pe ecran
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || manual) return;
+    if (playing) el.play().catch(() => {});
+    else el.pause();
+  }, [playing, manual]);
+
+  return (
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full object-cover"
+      poster={video.poster}
+      muted
+      playsInline
+      autoPlay={manual && !still}
+      controls={still}
+      loop={manual} // ales manual: se repeta. In automat: la final trece la urmatorul
+      onEnded={manual ? undefined : onEnded}
+      preload="auto"
+      aria-label={video.alt}
+    >
+      <source src={video.srcMobile} type="video/mp4" media="(max-width: 767px)" />
+      <source src={video.src} type="video/mp4" />
+    </video>
   );
 }
