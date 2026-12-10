@@ -1,4 +1,4 @@
-implementare video 
+implementare video // DE FILMAT PENTRU HERO 
 
 
 index la site tot ce trebuie

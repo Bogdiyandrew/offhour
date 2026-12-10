@@ -2,6 +2,8 @@
 
 /**
 - Sectiunea de produs (#colectie).
+- Pe telefon: titlu + pret -> galerie -> descriere, buton, specificatii.
+  Pe desktop: galeria in stanga, textul in dreapta (sticky).
 - Animatie doar pe titlu (o singura data, cand ajunge pe ecran, inclusiv dupa refresh
   pe /#colectie): literele urca din masca, apoi trece peste ele o lumina sodium.
 - Pozele si clipul: public/nightfall/ (toate 4:5). Clipul are varianta 1080 (desktop) si 720 (telefon).
@@ -116,8 +118,8 @@ export default function Product() {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const title = section.current?.querySelector("[data-product-title]");
-        // Urmarim coloana, nu titlul: titlul e sticky pe desktop.
-        const col = section.current?.querySelector("[data-product-info]");
+        // Urmarim blocul cu titlul si pretul (IntersectionObserver merge si cu sticky).
+        const col = section.current?.querySelector("[data-product-head]");
         if (!title || !col) return;
 
         gsap.set("[data-product-char]", { yPercent: 110 });
@@ -160,7 +162,7 @@ export default function Product() {
   );
 
   return (
-    <section ref={section} id="colectie" className="relative isolate scroll-mt-20 overflow-hidden bg-black py-20 lg:py-32">
+    <section ref={section} id="colectie" className="relative isolate scroll-mt-20 overflow-hidden bg-black pb-20 pt-8 lg:py-32">
       {/* Fundal: lumina calda de felinar in spatele coloanei cu pretul + grain de film.
           Static, ca sa nu concureze cu video-ul. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -175,72 +177,81 @@ export default function Product() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_LD).replace(/</g, "\\u003c") }}
       />
 
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      {/* Pe telefon ordinea e: titlu + pret -> galerie -> restul.
+          Pe desktop: galeria in stanga, tot textul in dreapta (sticky). "contents" face ca pe
+          telefon blocurile din coloana din dreapta sa devina randuri separate in grid. */}
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Galerie */}
-        <div className="lg:col-span-7">
+        <div className="order-2 lg:order-none lg:col-span-7">
           <Gallery />
         </div>
 
         {/* Informatii */}
-        <div data-product-info className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <ProductTitle text={PRODUCT.name} />
+        <div className="contents lg:block lg:col-span-5">
+          <div className="contents lg:sticky lg:top-28 lg:block">
+            {/* Titlu + pret: pe telefon deasupra galeriei */}
+            <div data-product-head className="order-1 lg:order-none">
+              <ProductTitle text={PRODUCT.name} />
 
-            <div className="mt-6 flex flex-col items-start gap-3 border-b border-white/15 pb-6">
-              <p className="font-(family-name:--font-display) text-4xl font-semibold text-sodium">
-                {PRODUCT.price}
-              </p>
-              <p className="inline-flex items-center gap-2.5 border border-sodium/40 bg-sodium/10 px-3.5 py-2 text-[13px] font-medium text-white">
-                {PRODUCT.stock}
-              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-6 lg:flex-col lg:items-start lg:gap-3 lg:border-b lg:border-white/15 lg:pb-6">
+                <p className="font-(family-name:--font-display) text-3xl font-semibold text-sodium lg:text-4xl">
+                  {PRODUCT.price}
+                </p>
+                <p className="inline-flex items-center gap-2.5 border border-sodium/40 bg-sodium/10 px-3 py-1.5 text-xs font-medium text-white lg:px-3.5 lg:py-2 lg:text-[13px]">
+                  {PRODUCT.stock}
+                </p>
+              </div>
             </div>
 
-            <p className="mt-6 max-w-[52ch] text-sm leading-relaxed text-white/70">
-              {PRODUCT.intro}
-            </p>
+            {/* Restul: pe telefon sub galerie */}
+            <div className="order-3 lg:order-none">
+              <p className="max-w-[52ch] text-sm leading-relaxed text-white/70 lg:mt-6">
+                {PRODUCT.intro}
+              </p>
 
-            <a
-              href={order}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 flex w-full justify-center bg-white px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black outline-offset-4 outline-sodium/70 shadow-[0_0_32px_-6px_rgba(255,178,36,0.45)] transition duration-300 hover:bg-sodium hover:outline-sodium hover:shadow-[0_0_24px_-6px_rgba(255,178,36,0.35)] focus-visible:outline-2 focus-visible:outline-sodium"
-            >
-              Comandă ceasul
-            </a>
+              <a
+                href={order}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 flex w-full justify-center bg-white px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black outline-offset-4 outline-sodium/70 shadow-[0_0_32px_-6px_rgba(255,178,36,0.45)] transition duration-300 hover:bg-sodium hover:outline-sodium hover:shadow-[0_0_24px_-6px_rgba(255,178,36,0.35)] focus-visible:outline-2 focus-visible:outline-sodium"
+              >
+                Comandă ceasul
+              </a>
 
-            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">
-              {SPECS.map((s) => (
-                <div key={s.label} className="grid grid-cols-[9rem_1fr] gap-4 py-3 text-sm">
-                  <dt className="text-white/50">{s.label}</dt>
-                  <dd className="text-white">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-2 divide-y divide-white/10 border-b border-white/10">
-              {DETAILS.map((d) => (
-                <details key={d.title} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-white outline-none focus-visible:underline [&::-webkit-details-marker]:hidden">
-                    {d.title}
-                    <span
-                      aria-hidden
-                      className="text-lg leading-none text-white/50 transition-transform group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-3 space-y-2 text-sm leading-relaxed text-white/60">
-                    {d.body.map((line) => (
-                      <p key={line}>{line}</p>
-                    ))}
+              <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">
+                {SPECS.map((s) => (
+                  <div key={s.label} className="grid grid-cols-[9rem_1fr] gap-4 py-3 text-sm">
+                    <dt className="text-white/50">{s.label}</dt>
+                    <dd className="text-white">{s.value}</dd>
                   </div>
-                </details>
-              ))}
-            </div>
+                ))}
+              </dl>
 
-            <p className="mt-6 text-xs leading-relaxed text-white/35">
-              Off Hour nu este afiliat și nu este aprobat de Casio.
-            </p>
+              <div className="mt-2 divide-y divide-white/10 border-b border-white/10">
+                {DETAILS.map((d) => (
+                  <details key={d.title} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-white outline-none focus-visible:underline [&::-webkit-details-marker]:hidden">
+                      {d.title}
+                      <span
+                        aria-hidden
+                        className="text-lg leading-none text-white/50 transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <div className="mt-3 space-y-2 text-sm leading-relaxed text-white/60">
+                      {d.body.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+              </div>
+
+              <p className="mt-6 text-xs leading-relaxed text-white/35">
+                Off Hour nu este afiliat și nu este aprobat de Casio.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -275,7 +286,7 @@ function ProductTitle({ text }: { text: string }) {
     <h2
       data-product-title
       aria-label={text}
-      className="invisible relative font-(family-name:--font-display) text-[clamp(3rem,6vw,5rem)] font-bold uppercase leading-[0.9] tracking-tight text-white"
+      className="invisible relative font-(family-name:--font-display) text-[clamp(2.5rem,11vw,3rem)] font-bold uppercase leading-[0.9] tracking-tight text-white lg:text-[clamp(3rem,6vw,5rem)]"
     >
       <span aria-hidden className="block">
         {letters}
@@ -302,7 +313,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  * Galeria care merge singura: clipul -> pozele (cate 4s) -> de la capat.
  * - Trecerea intre ele: noul cadru "acopera" vechiul de jos in sus (wipe).
  * - Sub thumbnail-ul activ, o bara sodium arata cat mai e pana la urmatorul.
- * - Cand omul apasa pe un thumbnail, galeria se opreste si ramane la alegerea lui.
+ * - Cand omul apasa pe un thumbnail sau da swipe, galeria se opreste si ramane la alegerea lui.
  * - Merge doar cat e pe ecran; cu "reduce motion" nu merge singura deloc.
  */
 function Gallery() {
@@ -363,9 +374,30 @@ function Gallery() {
     setActive(i);
   };
 
+  // swipe stanga/dreapta pe imaginea mare (pe telefon toata lumea incearca asta)
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent) => {
+    swipe.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s) return;
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return; // prea scurt sau e scroll vertical
+    pick((active + (dx < 0 ? 1 : -1) + MEDIA.length) % MEDIA.length);
+  };
+
   return (
     <>
-      <div ref={frame} className="relative aspect-4/5 overflow-hidden bg-zinc-950">
+      <div
+        ref={frame}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (swipe.current = null)}
+        className="relative aspect-4/5 touch-pan-y select-none overflow-hidden bg-zinc-950"
+      >
         <AnimatePresence initial={false}>
           <motion.div
             key={active}
@@ -392,7 +424,8 @@ function Gallery() {
                 alt={item.alt}
                 fill
                 sizes="(min-width: 1024px) 56vw, 100vw"
-                className="object-cover"
+                className="pointer-events-none object-cover"
+                draggable={false}
                 loading="eager"
               />
             )}
@@ -400,7 +433,7 @@ function Gallery() {
         </AnimatePresence>
       </div>
 
-            <div className="mt-3 grid grid-cols-6 gap-2 sm:gap-3" role="group" aria-label="Alege fotografia sau clipul">
+      <div className="mt-3 grid grid-cols-6 gap-2 sm:gap-3" role="group" aria-label="Alege fotografia sau clipul">
         {MEDIA.map((m, i) => (
           <button
             key={m.src}
@@ -480,7 +513,7 @@ function GalleryVideo({
   return (
     <video
       ref={ref}
-      className="absolute inset-0 h-full w-full object-cover"
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       poster={video.poster}
       muted
       playsInline
