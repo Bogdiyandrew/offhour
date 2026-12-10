@@ -74,17 +74,11 @@ const DETAILS = [
     ],
   },
   {
-    title: "Rezistența la apă",
-    body: [
-      "Modulul Casio are din fabrică 20 BAR. La montare carcasa se deschide, deci nu pot garanta etanșeitatea inițială.",
-      "Ceasul rezistă la ploaie și stropi. Nu e pentru înot, duș sau scufundare.",
-    ],
-  },
-  {
     title: "Comandă și livrare",
     body: [
-      // TODO: confirma termenul si metoda de plata
-      "Îmi scrii pe Instagram, stabilim mărimea brățării și îl trimit prin curier în 1–3 zile lucrătoare.",
+      "Îmi scrii pe Instagram și, dacă vrei, îmi spui cât are încheietura ta ca să scurtez brățara.",
+      "În România: 50 lei avans, restul la curier. Livrare Sameday în 1–3 zile lucrătoare.",
+      "În afara României (UE): plata integrală înainte, transportul se calculează pe țară.",
     ],
   },
 ];

@@ -2,21 +2,40 @@
  * Intrebari frecvente (#faq).
  * Fiecare raspuns trebuie sa spuna ceva concret: cifre, nume, pasi.
  * Tot ce e marcat TODO e o promisiune: lasa-l doar daca il poti respecta.
+ * Sumele (avans 50 lei) trebuie sa fie la fel ca pe /contact si pe pagina de produs.
  */
 
 const FAQ: { q: string; a: string[] }[] = [
   {
-    q: "E un Casio adevărat?",
+    q: "Cum comand și cum plătesc?",
     a: [
-      "Da. Pornesc de la un G-Shock GA-2100 nou, cu cutie și acte. Modulul (mecanismul, afișajul, toate funcțiile) și capacul din spate cu gravura Casio rămân originale.",
-      "Ce schimb eu: carcasa și brățara, înlocuite cu oțel inoxidabil și cadranul.",
+      "Îmi scrii pe Instagram la @offhour.ro. Stabilim adresa și, dacă vrei, mărimea brățării.",
+      "În România: plătești 50 lei avans prin transfer, iar restul la curier, când primești coletul. Avansul acoperă transportul dus-întors dacă coletul e refuzat.",
+      "În afara României (UE): plata se face integral înainte, prin transfer bancar sau Revolut. Ceasul pleacă după ce văd banii în cont.",
     ],
   },
   {
-    q: "Cât durează livrarea?",
+    q: "Unde livrezi și cât durează?",
     a: [
-      "Livrez doar în România, prin SameDay. Îl trimit în 1–3 zile lucrătoare de la confirmarea comenzii și ajunge de obicei a doua zi după expediere.",
+      "În România, prin Sameday. Îl trimit în 1–3 zile lucrătoare de la confirmarea comenzii și ajunge de obicei a doua zi după expediere.",
+      "În Uniunea Europeană, prin curier internațional. Costul transportului depinde de țară, așa că scrie-mi și îți spun exact cât costă înainte să plătești.",
       "Primești numărul AWB pe Instagram, ca să știi unde e coletul.",
+    ],
+  },
+  {
+    q: "E un Casio adevărat?",
+    a: [
+      "Da. Pornesc de la un G-Shock GA-2100 nou, cu cutie și acte. Modulul (mecanismul, afișajul, toate funcțiile) și capacul din spate cu gravura Casio rămân originale.",
+      "Ce schimb eu: carcasa și brățara, acum din oțel inoxidabil, și cadranul.",
+    ],
+  },
+  {
+    q: "Se potrivește pe încheietura mea?",
+    a: [
+      // TODO: completeaza circumferinta minima si maxima reala
+      "Brățara se scurtează scoțând zale. Dacă îmi spui cât are încheietura ta, o scurtez eu înainte să-l trimit. Zalele scoase vin în cutie, în caz că vrei brățara mai largă.",
+      "Ca să-ți măsori încheietura, înfășoară o fâșie de hârtie sau un cablu, fă un semn unde se întâlnește și măsoară cu o riglă. Sau măsoară brățara unui ceas pe care îl porți deja.",
+      "În cutie primești și o șurubelniță, ca să reglezi brățara singur oricând.",
     ],
   },
   {
@@ -26,15 +45,6 @@ const FAQ: { q: string; a: string[] }[] = [
       "Dacă îl primești și nu e ce te așteptai, scrie-mi în 14 zile și stabilim returul. Ceasul trebuie să se întoarcă așa cum a plecat, cu cutia și tot ce era în ea.",
     ],
   },
-  
-  {
-    q: "Se potrivește pe încheietura mea?",
-    a: [
-      // TODO: completeaza circumferinta minima si maxima reala
-      "Brățara se scurtează scoțând zale. Când comanzi, îmi spui circumferința încheieturii și îl trimit gata reglat.",
-      "În cutie ai și cheița, dacă vrei să-l ajustezi mai târziu.",
-    ],
-  },
   {
     q: "Pot să înot cu el?",
     a: [
@@ -42,7 +52,7 @@ const FAQ: { q: string; a: string[] }[] = [
       "Rezistă la ploaie, stropi și spălat pe mâini. Nu e pentru înot, duș sau scufundare.",
     ],
   },
-   {
+  {
     q: "Pot să-mi fac unul personalizat?",
     a: [
       // TODO: confirma ce poti schimba si in cat timp ajung piesele
@@ -50,7 +60,7 @@ const FAQ: { q: string; a: string[] }[] = [
       "Scrie-mi pe Instagram la @offhour.ro ce ai în minte. Îți spun ce se poate, cât costă și în cât timp e gata, înainte să plătești ceva.",
     ],
   },
-   {
+  {
     q: "Oferi garanție?",
     a: [
       "Fiecare ceas pleacă cu garanție pe manoperă. Dacă ceva nu e în regulă cu montajul, scrie-mi și rezolv.",

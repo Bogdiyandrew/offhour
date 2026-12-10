@@ -1,6 +1,7 @@
 /**
  * Pagina "Contact" (/contact).
  * Canalele vin din lib/site.ts. Emailul apare doar cand completezi EMAIL acolo.
+ * Livrarea si plata trebuie sa spuna acelasi lucru ca FAQ-ul si pagina de produs.
  */
 
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import { CITY, EMAIL, HANDLE, INSTAGRAM, TIKTOK } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-    alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact" },
   description: "Comenzi și întrebări despre ceasurile Off Hour, pe Instagram sau TikTok.",
 };
 
@@ -39,7 +40,7 @@ const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
 const TOPICS = [
   {
     eyebrow: "Comandă sau rezervare",
-    body: "Spune-mi ce model vrei și circumferința încheieturii, ca să reglez brățara dinainte. Îți trimit poze sau video cu ceasul înainte să plece prin curier.",
+    body: "Spune-mi ce model vrei și, dacă știi, circumferința încheieturii, ca să scurtez brățara dinainte. Dacă nu, primești o șurubelniță în cutie și o reglezi singur. Îți trimit poze sau video cu ceasul înainte să plece prin curier.",
   },
   {
     eyebrow: "O altă configurație",
@@ -90,6 +91,25 @@ const CHANNELS: Channel[] = [
         },
       ]
     : []),
+];
+
+// Detaliile de jos. Un rand = o eticheta + unul sau mai multe randuri de text.
+const DETAILS: { label: string; lines: string[] }[] = [
+  { label: "Atelier", lines: [`${CITY}, România`] },
+  {
+    label: "Livrare",
+    lines: [
+      "România: Sameday, în toată țara, 1–3 zile lucrătoare",
+      "Uniunea Europeană: curier internațional, costul depinde de țară",
+    ],
+  },
+  {
+    label: "Plată",
+    lines: [
+      "România: 50 lei avans, restul la livrare",
+      "Uniunea Europeană: integral înainte, prin transfer bancar sau Revolut",
+    ],
+  },
 ];
 
 export default function ContactPage() {
@@ -186,18 +206,16 @@ export default function ContactPage() {
             </ul>
 
             <dl className="mt-12 divide-y divide-white/10 border-y border-white/10 text-sm">
-              <div className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-                <dt className="text-white/50">Atelier</dt>
-                <dd>{CITY}, România</dd>
-              </div>
-              <div className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-                <dt className="text-white/50">Livrare</dt>
-                <dd>În toată țara, prin Sameday</dd>
-              </div>
-              <div className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-                <dt className="text-white/50">Plată</dt>
-                <dd>Avans 50 lei, restul la livrare</dd>
-              </div>
+              {DETAILS.map((d) => (
+                <div key={d.label} className="grid grid-cols-[6rem_1fr] gap-4 py-4 sm:grid-cols-[8rem_1fr]">
+                  <dt className="text-white/50">{d.label}</dt>
+                  <dd className="space-y-1.5">
+                    {d.lines.map((line) => (
+                      <p key={line}>{line}</p>
+                    ))}
+                  </dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>
