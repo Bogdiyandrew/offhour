@@ -174,6 +174,8 @@ export default function Hero() {
                 <span data-hero-line className={`block whitespace-nowrap ${l.dim ? "text-white/40" : ""}`}>
                   {l.text}
                 </span>
+                {/* spatiu invizibil, ca Google sa citeasca "Primul lucru pe care il..." nu "lucrupe" */}
+                {i < LINES.length - 1 && " "}
               </span>
             ))}
           </h1>

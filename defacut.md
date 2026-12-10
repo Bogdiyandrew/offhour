@@ -19,3 +19,9 @@ eu spun ca pun la oameni direct marimea ceasului la mana dar defapt cum o fac eu
 
 
 O pagină separată de produs (offhour.ro/nightfall-edition) are sens abia când ai 2-3 modele. Atunci fiecare primește pagina lui, URL-ul lui și locul lui în sitemap. Acum, cu un singur ceas, ar fi o pagină în plus fără niciun câștig.
+
+
+linkul offhour.ro în bio pe Instagram și TikTok;
+TODO-urile: diametrul, livrarea, avansul, garanția;
+citatul de la Emerson;
+testul final pe telefon (Safari, Chrome, Instagram), inclusiv butonul „Comandă ceasul” care te duce în DM.
