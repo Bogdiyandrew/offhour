@@ -1,11 +1,29 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "https://www.offhour.ro";
-// Lista paginilor pentru Google. Cand adaugi o pagina noua, o pui si aici.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: BASE, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/despre`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${BASE}/contact`, changeFrequency: "monthly", priority: 0.5 },
-  ];
+  const baseUrl = "https://www.offhour.ro";
+  const routes = ["", "/despre", "/contact"];
+
+  return routes.flatMap((route) => [
+    {
+      url: `${baseUrl}${route}`,
+      lastModified: new Date(),
+      alternates: {
+        languages: {
+          ro: `${baseUrl}${route}`,
+          en: `${baseUrl}/en${route}`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/en${route}`,
+      lastModified: new Date(),
+      alternates: {
+        languages: {
+          ro: `${baseUrl}${route}`,
+          en: `${baseUrl}/en${route}`,
+        },
+      },
+    },
+  ]);
 }

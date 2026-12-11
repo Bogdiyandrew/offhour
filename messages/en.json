@@ -1,0 +1,273 @@
+{
+  "Metadata": {
+    "defaultTitle": "OFF HOUR | Custom Frosted G-Shock",
+    "titleTemplate": "%s | OFF HOUR",
+    "description": "Original Casio G-Shock GA-2100 timepieces, hand-assembled into frosted stainless steel cases and bracelets.",
+    "ogLocale": "en_US"
+  },
+  "Nav": {
+    "colectie": "Collection",
+    "despre": "About",
+    "contact": "Contact",
+    "atelier": "Stock vs. custom",
+    "faq": "FAQ"
+  },
+  "Header": {
+    "navLeftAria": "Primary left",
+    "navRightAria": "Primary right",
+    "mobileNavAria": "Mobile",
+    "logoAria": "Off Hour, home page",
+    "orderDesktop": "Order",
+    "orderMobile": "Order on Instagram",
+    "openMenuAria": "Open menu",
+    "closeMenuAria": "Close menu"
+  },
+  "Hero": {
+    "eyebrow": "Custom G-Shock",
+    "lines": [
+      "The first thing",
+      "they notice",
+      "about you"
+    ],
+    "sub": "An original G-Shock, dressed in a frosted stainless steel case and bracelet.",
+    "imageAlt": "Black Off Hour watch with a frosted finish, held on a white glove",
+    "cta": "View watch"
+  },
+  "Product": {
+    "name": "Nightfall Edition",
+    "price": "€260",
+    "priceValue": 260,
+    "priceCurrency": "EUR",
+    "stock": "Only one piece available",
+    "intro": "All black: case, bracelet, and dial. The steel is finely bead-blasted so it catches zero glare. From a distance it reads matte and understated; up close you see the grain on every link.",
+    "cta": "Order watch",
+    "disclaimer": "Off Hour is not affiliated with or endorsed by Casio.",
+    "ldDescription": "Original Casio G-Shock GA-2100 with a black frosted stainless steel case and bracelet. {intro}",
+    "galleryAria": "Choose photo or video",
+    "videoClipPrefix": "Clip: {alt}",
+    "videoAlt": "Nightfall Edition on the wrist, turned to show the bracelet and hidden clasp",
+    "photosAlt": [
+      "Nightfall Edition in the dark, showing green luminescent hands",
+      "Nightfall Edition worn on the wrist inside a car",
+      "Frosted stainless steel bracelet and hidden butterfly clasp",
+      "The watch inside the original Casio box with warranty cards and manual",
+      "Original Casio GA-2100 caseback with module 5611 engraving"
+    ],
+    "specs": [
+      {
+        "label": "Module",
+        "value": "Original Casio G-Shock GA-2100 (5611)"
+      },
+      {
+        "label": "Case & bracelet",
+        "value": "Stainless steel, black frosted finish"
+      },
+      {
+        "label": "Dial",
+        "value": "Custom, black, sterile (no logo)"
+      },
+      {
+        "label": "Functions",
+        "value": "World time, stopwatch, countdown timer, alarms, LED light"
+      },
+      {
+        "label": "Case diameter",
+        "value": "44 mm"
+      },
+      {
+        "label": "Clasp",
+        "value": "Hidden butterfly clasp"
+      }
+    ],
+    "details": [
+      {
+        "title": "What's in the box",
+        "body": [
+          "The Nightfall Edition watch, assembled and sized to your wrist.",
+          "Original Casio G-Shock box, warranty cards, and manual.",
+          "A link removal tool so you can adjust the bracelet yourself."
+        ]
+      },
+      {
+        "title": "Ordering & shipping",
+        "body": [
+          "Message me on Instagram and, if you'd like, share your wrist size so I can size the bracelet before shipping.",
+          "Romania: 50 RON deposit, balance on delivery. Sameday courier in 1–3 business days.",
+          "European Union (outside Romania): full payment upfront; shipping is calculated by country."
+        ]
+      }
+    ]
+  },
+  "Atelier": {
+    "titleLine1": "Same Casio.",
+    "titleLine2": "Different watch.",
+    "before": {
+      "alt": "Factory black Casio G-Shock GA-2100 with resin case",
+      "label": "Factory GA-2100"
+    },
+    "after": {
+      "alt": "The same watch transformed into the Off Hour Nightfall Edition with frosted steel case and bracelet",
+      "label": "Nightfall Edition"
+    },
+    "sliderAriaLabel": "Compare factory GA-2100 with Nightfall Edition",
+    "quote": {
+      "text": "For every minute you remain angry, you give up sixty seconds of peace of mind.",
+      "author": "Ralph Waldo Emerson"
+    }
+  },
+  "Faq": {
+    "heading": "Questions",
+    "items": [
+      {
+        "q": "How do I order and pay?",
+        "a": [
+          "Message me on Instagram at @offhour.ro. We'll confirm your shipping address and, if you want, your bracelet size.",
+          "In Romania: you pay a 50 RON deposit via bank transfer, and the rest to the courier on delivery. The deposit covers round-trip shipping if a parcel is refused.",
+          "Outside Romania (EU): full payment upfront via bank transfer or Revolut. The watch ships once the payment clears."
+        ]
+      },
+      {
+        "q": "Where do you ship and how long does it take?",
+        "a": [
+          "In Romania, via Sameday. I ship within 1–3 business days of confirming your order, and it usually arrives the next day after dispatch.",
+          "Across the European Union, via international courier. Shipping cost depends on the destination country, so message me and I'll give you the exact quote before you pay.",
+          "You'll get the tracking number on Instagram so you can follow your parcel."
+        ]
+      },
+      {
+        "q": "Is it a real Casio?",
+        "a": [
+          "Yes. Every build starts from a brand-new G-Shock GA-2100 with its original box and papers. The module (movement, display, all functions) and the Casio-engraved caseback stay untouched.",
+          "What I replace: the resin case and strap—upgraded to stainless steel—and the dial."
+        ]
+      },
+      {
+        "q": "Will it fit my wrist?",
+        "a": [
+          "The bracelet is sized by removing links. Tell me your wrist circumference and I'll size it before shipping. All removed links are included in the box in case you ever want it looser.",
+          "To measure your wrist, wrap a strip of paper or a charging cable around it, mark where it meets, and measure with a ruler. Or measure the bracelet of a watch you already wear.",
+          "A link removal tool is also included in the box so you can adjust it yourself anytime."
+        ]
+      },
+      {
+        "q": "What if I don't like it when it arrives?",
+        "a": [
+          "If you receive it and it's not what you expected, message me within 14 days and we'll arrange a return. The watch must come back in the exact condition it left, with the box and everything inside."
+        ]
+      },
+      {
+        "q": "Can I swim with it?",
+        "a": [
+          "No. The module is rated to 20 BAR from the factory, but opening the case during assembly means I cannot guarantee the original water-resistance rating.",
+          "It handles rain, splashes, and hand-washing without issue—just don't swim, shower, or dive with it."
+        ]
+      },
+      {
+        "q": "Can I commission a custom build?",
+        "a": [
+          "Yes. We can swap the dial, case color and finish, or bracelet depending on the parts I can source.",
+          "Message me on Instagram at @offhour.ro with what you have in mind. I'll let you know what's possible, the exact price, and the lead time before you pay anything."
+        ]
+      },
+      {
+        "q": "Do you offer a warranty?",
+        "a": [
+          "Every watch ships with a workmanship warranty. If anything isn't right with the assembly, message me and I'll make it right."
+        ]
+      }
+    ]
+  },
+  "Footer": {
+    "navAriaLabel": "Sections",
+    "disclaimer": "Off Hour watches use genuine Casio G-Shock modules paired with aftermarket cases, bracelets, and dials. Off Hour is not affiliated with or endorsed by Casio. G-Shock is a registered trademark of Casio Computer Co., Ltd."
+  },
+  "ContactPage": {
+    "meta": {
+      "title": "Contact",
+      "description": "Orders and inquiries about Off Hour watches, via Instagram or TikTok."
+    },
+    "headingLine1": "Message me",
+    "headingLine2": "directly.",
+    "intro": "For any question or issue, message me on TikTok or Instagram and I'll get back to you as soon as possible.",
+    "topicsEyebrow": "What to message me about",
+    "topics": [
+      {
+        "eyebrow": "Order or reservation",
+        "body": "Tell me which build you want and, if you know it, your wrist circumference so I can size the bracelet upfront. If not, you get a link tool in the box to adjust it yourself. I'll send you photos or a video of your watch before it ships."
+      },
+      {
+        "eyebrow": "A different configuration",
+        "body": "Dials, lumed hands, cases, and bracelets can be mixed and matched on the GA-2100 platform. Drop me a short message with what you have in mind and I'll tell you what parts I can source."
+      },
+      {
+        "eyebrow": "Something isn't right",
+        "body": "If anything on your watch ever stops working properly, let me know. I'll source the part, repair it, or rebuild it from scratch. There is no time limit on that."
+      }
+    ],
+    "emailNote": "For anything that doesn't fit in a DM.",
+    "details": [
+      {
+        "label": "Workshop",
+        "lines": ["{city}, Romania"]
+      },
+      {
+        "label": "Shipping",
+        "lines": [
+          "Romania: Sameday nationwide, 1–3 business days",
+          "European Union: international courier, rate depends on country"
+        ]
+      },
+      {
+        "label": "Payment",
+        "lines": [
+          "Romania: 50 RON deposit, balance on delivery",
+          "European Union: full payment upfront via bank transfer or Revolut"
+        ]
+      }
+    ]
+  },
+  "DesprePage": {
+    "meta": {
+      "title": "About",
+      "description": "Off Hour started with a single G-Shock built for personal wear in {city}. Today every watch is hand-assembled, one by one."
+    },
+    "eyebrow": "About · {city}",
+    "headingLine1": "It started",
+    "headingLine2": "with one for myself.",
+    "introParagraphs": [
+      "The first Off Hour wasn't for sale. I wanted a G-Shock that looked nothing like the ones sitting in store displays, so I bought a GA-2100, took it apart, and rebuilt it inside a steel case.",
+      "When people started asking where I got it, I realized I wasn't the only one looking for something like this. Now I build them for others too."
+    ],
+    "imageAlt": "Nightfall Edition worn on the wrist in a car at night",
+    "whyTitleLine1": "Why",
+    "whyTitleLine2": "Off Hour",
+    "whyParagraphs": [
+      "\"Off hours\" are the hours after the shift ends. The workday belongs to someone else, but the time after it is the only part that's truly yours: the drive home, a night out in the city, a late-night cruise...",
+      "These watches are built for those hours. Not to check the time—you have your phone for that—but to wear something you chose for yourself."
+    ],
+    "howTitle": "How I work",
+    "steps": [
+      {
+        "title": "The base is a real Casio",
+        "body": "I start with a brand-new G-Shock GA-2100, complete with box and papers. The module and caseback stay exactly as they left the factory."
+      },
+      {
+        "title": "I swap the rest",
+        "body": "The resin bezel and strap come off; frosted stainless steel and a sterile, logo-free dial go on."
+      },
+      {
+        "title": "It only ships if I'd wear it",
+        "body": "I test every button and function before packing. Tell me your wrist size and I'll size the bracelet before dispatch. If not, a link tool is in the box so you can adjust it yourself in two minutes."
+      }
+    ],
+    "cta": "View Nightfall Edition"
+  },
+  "NotFound": {
+    "metaTitle": "Page not found",
+    "headingLine1": "This page",
+    "headingLine2": "doesn't exist.",
+    "description": "The link is broken or the page has been moved. The watch is still right where you left it.",
+    "ctaPrimary": "View watch",
+    "ctaSecondary": "Home page"
+  }
+}

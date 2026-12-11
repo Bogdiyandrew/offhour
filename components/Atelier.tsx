@@ -1,44 +1,16 @@
 "use client";
 
-/**
- * Animatii:
- *  1. Titlul urca rand cu rand din spatele unei masti (ca in hero), o singura data.
- *  2. Cand slider-ul intra in ecran, se misca singur o data stanga-dreapta,
- *     ca omul sa inteleaga ca poate trage de el. Se opreste imediat daca userul il atinge.
- * Cu "reduce motion" nu se anima nimic.
- */
-
 import { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useTranslations } from "next-intl";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const QUOTE = {
-  text: "Fiecare minut pe care îl petreci supărat îți fură șaizeci de secunde de fericire de pe cadranul vieții.",
-  author: "Ralph Waldo Emerson",
-};
-
-const BEFORE = {
-  src: "/nightfall/ga2100-original.jpg",
-  alt: "Casio G-Shock GA-2100 negru, de fabrică, cu carcasă din rășină",
-  label: "GA-2100 de fabrică",
-};
-
-const AFTER = {
-  src: "/nightfall/01-cadran.jpg",
-  alt: "Același ceas transformat în Off Hour Nightfall Edition, cu carcasă și brățară din oțel frosted",
-  label: "Nightfall Edition",
-};
-
-const TITLE = [
-  { text: "Același Casio", dim: false },
-  { text: "Alt ceas.", dim: true },
-];
-
 export default function Atelier() {
+  const t = useTranslations("Atelier");
   const [pos, setPos] = useState(50);
   const [dragging, setDragging] = useState(false);
   const section = useRef<HTMLElement>(null);
@@ -46,12 +18,16 @@ export default function Atelier() {
   const hint = useRef<gsap.core.Timeline | null>(null);
   const touched = useRef(false);
 
+  const title = [
+    { text: t("titleLine1"), dim: false },
+    { text: t("titleLine2"), dim: true },
+  ];
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1. Titlul
         gsap.from("[data-atelier-line]", {
           yPercent: 115,
           duration: 1.2,
@@ -60,7 +36,6 @@ export default function Atelier() {
           scrollTrigger: { trigger: "[data-atelier-title]", start: "top 85%", once: true },
         });
 
-        // 2. Hint pe slider: 50 -> 32 -> 68 -> 50
         const p = { v: 50 };
         const tl = gsap.timeline({ paused: true, onUpdate: () => setPos(p.v) });
         tl.to(p, { v: 32, duration: 0.9, ease: "power2.inOut" }, 0.3)
@@ -81,7 +56,6 @@ export default function Atelier() {
     { scope: section },
   );
 
-  // userul a pus mana pe slider: hint-ul dispare pentru totdeauna
   const stopHint = () => {
     touched.current = true;
     hint.current?.kill();
@@ -111,10 +85,9 @@ export default function Atelier() {
           data-atelier-title
           className="font-(family-name:--font-display) text-[clamp(2.75rem,5vw,4.5rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:order-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-start"
         >
-          {TITLE.map((l, i) => (
-            // Masca: padding-ul lasa loc pentru virgula de la Ș
+          {title.map((l, i) => (
             <span
-              key={l.text}
+              key={i}
               className={`-my-[0.14em] block overflow-hidden py-[0.14em] ${i === 1 ? "mt-[0.42em]" : ""}`}
             >
               <span data-atelier-line className={`block ${l.dim ? "text-white/40" : ""}`}>
@@ -139,8 +112,8 @@ export default function Atelier() {
             onPointerCancel={() => setDragging(false)}
           >
             <Image
-              src={AFTER.src}
-              alt={AFTER.alt}
+              src="/nightfall/01-cadran.jpg"
+              alt={t("after.alt")}
               fill
               sizes="(min-width: 1024px) 56vw, 100vw"
               className="pointer-events-none object-cover"
@@ -148,8 +121,8 @@ export default function Atelier() {
             />
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
               <Image
-                src={BEFORE.src}
-                alt={BEFORE.alt}
+                src="/nightfall/ga2100-original.jpg"
+                alt={t("before.alt")}
                 fill
                 sizes="(min-width: 1024px) 56vw, 100vw"
                 className="pointer-events-none object-cover"
@@ -166,10 +139,10 @@ export default function Atelier() {
             </div>
 
             <span className="pointer-events-none absolute bottom-4 left-4 bg-black/70 px-2.5 py-1 text-xs text-white backdrop-blur-sm">
-              {BEFORE.label}
+              {t("before.label")}
             </span>
             <span className="pointer-events-none absolute right-4 bottom-4 bg-white px-2.5 py-1 text-xs font-medium text-black">
-              {AFTER.label}
+              {t("after.label")}
             </span>
 
             <input
@@ -182,7 +155,7 @@ export default function Atelier() {
                 stopHint();
                 setPos(Number(e.target.value));
               }}
-              aria-label="Compară GA-2100 de fabrică cu Nightfall Edition"
+              aria-label={t("sliderAriaLabel")}
               className="peer sr-only"
             />
             <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-white opacity-0 peer-focus-visible:opacity-100" />
@@ -194,13 +167,13 @@ export default function Atelier() {
             <span aria-hidden className="absolute top-[-0.05em] left-[-0.55em] text-sodium">
               „
             </span>
-            {QUOTE.text}
+            {t("quote.text")}
             <span aria-hidden className="text-sodium">”</span>
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-3 text-sm text-white/50">
             <span aria-hidden className="h-px w-8 bg-sodium" />
             <span>
-              <span className="text-white">{QUOTE.author}</span>
+              <span className="text-white">{t("quote.author")}</span>
             </span>
           </figcaption>
         </figure>

@@ -2,21 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import SiteLink from "@/components/SiteLink";
 import Logo from "@/components/Logo";
-import { INSTAGRAM, NAV, NAV_LEFT, NAV_RIGHT } from "@/lib/site";
+import { INSTAGRAM } from "@/lib/site";
 
 const ORDER = INSTAGRAM;
 
 type Item = { href: string; label: string };
 
 export default function Header() {
-  const reduce = useReducedMotion();
+  const t = useTranslations("Header");
+  const tNav = useTranslations("Nav");
+  const locale = useLocale();
+  const router = useRouter();
   const pathname = usePathname();
+  const reduce = useReducedMotion();
   const lenis = useLenis();
+
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [section, setSection] = useState<string | null>(null);
@@ -24,13 +30,25 @@ export default function Header() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // Inchide meniul de pe mobil cand se schimba pagina
+  const navLeft: Item[] = [
+    { href: "/#colectie", label: tNav("colectie") },
+    { href: "/despre", label: tNav("despre") },
+    { href: "/contact", label: tNav("contact") },
+  ];
+  const navRight: Item[] = [
+    { href: "/#atelier", label: tNav("atelier") },
+    { href: "/#faq", label: tNav("faq") },
+  ];
+  const navAll = [...navLeft, ...navRight];
+
+  const switchLocale = (nextLocale: "ro" | "en") => {
+    if (nextLocale === locale) return;
+    router.replace(pathname, { locale: nextLocale });
+  };
+
   useEffect(() => setOpen(false), [pathname]);
 
-  // Fundal dupa ce incepi sa derulezi; ascuns cand cobori, inapoi cand urci.
   useEffect(() => {
-    // "last" se muta doar dupa o miscare clara, ca pasii mici (trackpad, telefon)
-    // sa nu schimbe directia la fiecare pixel.
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -50,12 +68,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  // Pe prima pagina: ce sectiune e pe ecran acum.
   useEffect(() => {
     setSection(null);
     if (pathname !== "/") return;
-    const els = NAV.filter((n) => n.href.startsWith("/#"))
-      .map((n) => document.getElementById(n.href.slice(2)))
+    const sectionIds = ["colectie", "atelier", "faq"];
+    const els = sectionIds
+      .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
@@ -69,7 +87,6 @@ export default function Header() {
     return () => io.disconnect();
   }, [pathname]);
 
-  // Meniul de pe mobil: blocheaza derularea si se inchide cu Escape.
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -83,7 +100,6 @@ export default function Header() {
     };
   }, [open, lenis]);
 
-  // Activ = sectiunea de pe ecran (pe prima pagina) sau pagina pe care esti.
   const isActive = (href: string) =>
     href.startsWith("/#") ? pathname === "/" && section === href.slice(2) : pathname === href;
 
@@ -100,23 +116,20 @@ export default function Header() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        {/* Sus de tot headerul e transparent: o umbra fina de sus pastreaza meniul lizibil peste poza */}
         <div
           aria-hidden
           className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/70 to-transparent transition-opacity duration-500 ${solid ? "opacity-0" : "opacity-100"}`}
         />
         <div className="relative z-10 mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-          {/* Stanga: linkuri pe desktop, nimic pe mobil */}
-          <nav aria-label="Principal stânga" className="hidden lg:block">
-            <NavList items={NAV_LEFT} isActive={isActive} reduce={reduce} />
+          <nav aria-label={t("navLeftAria")} className="hidden lg:block">
+            <NavList items={navLeft} isActive={isActive} reduce={reduce} />
           </nav>
 
-          {/* Centru: logo + nume */}
           <SiteLink
             href="/"
             onClick={() => setOpen(false)}
             className="flex items-center gap-3 justify-self-center outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black"
-            aria-label="Off Hour, prima pagină"
+            aria-label={t("logoAria")}
           >
             <Logo className="h-7 w-auto text-white" />
             <span
@@ -127,18 +140,43 @@ export default function Header() {
             </span>
           </SiteLink>
 
-          {/* Dreapta: linkuri + Comandă pe desktop, meniul pe mobil */}
           <div className="flex items-center justify-end gap-3">
-            <nav aria-label="Principal dreapta" className="hidden lg:block">
-              <NavList items={NAV_RIGHT} isActive={isActive} reduce={reduce} />
+            <nav aria-label={t("navRightAria")} className="hidden lg:block">
+              <NavList items={navRight} isActive={isActive} reduce={reduce} />
             </nav>
+
+            {/* Switcher RO / EN */}
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] lg:ml-2">
+              <button
+                type="button"
+                onClick={() => switchLocale("ro")}
+                aria-pressed={locale === "ro"}
+                className={`cursor-pointer transition ${
+                  locale === "ro" ? "text-sodium" : "text-white/50 hover:text-white"
+                }`}
+              >
+                RO
+              </button>
+              <span aria-hidden className="text-white/25">/</span>
+              <button
+                type="button"
+                onClick={() => switchLocale("en")}
+                aria-pressed={locale === "en"}
+                className={`cursor-pointer transition ${
+                  locale === "en" ? "text-sodium" : "text-white/50 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
             <a
               href={ORDER}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden border border-white/30 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:inline-flex lg:ml-3"
+              className="hidden border border-white/30 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:inline-flex lg:ml-2"
             >
-              Comandă
+              {t("orderDesktop")}
             </a>
 
             <button
@@ -146,7 +184,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Închide meniul" : "Deschide meniul"}
+              aria-label={open ? t("closeMenuAria") : t("openMenuAria")}
               className="relative flex h-11 w-11 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
             >
               <span
@@ -160,7 +198,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Meniu mobil, pe tot ecranul (portal, ca sa nu fie prins de blur-ul headerului) */}
       {mounted &&
         createPortal(
           <AnimatePresence>
@@ -173,9 +210,9 @@ export default function Header() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduce ? 0 : 0.25 }}
               >
-                <nav aria-label="Mobil">
+                <nav aria-label={t("mobileNavAria")}>
                   <ul className="divide-y divide-white/10 border-y border-white/10">
-                    {NAV.map((n, i) => (
+                    {navAll.map((n, i) => (
                       <motion.li
                         key={n.href}
                         initial={{ opacity: 0, y: reduce ? 0 : 16 }}
@@ -200,15 +237,41 @@ export default function Header() {
                   </ul>
                 </nav>
 
-                <a
-                  href={ORDER}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="mt-auto flex justify-center border border-white bg-white px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black"
-                >
-                  Comandă pe Instagram
-                </a>
+                <div className="mt-auto space-y-4">
+                  <div className="flex items-center justify-center gap-4 text-xs font-semibold uppercase tracking-[0.25em]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        switchLocale("ro");
+                        setOpen(false);
+                      }}
+                      className={locale === "ro" ? "text-sodium" : "text-white/50"}
+                    >
+                      Română (RO)
+                    </button>
+                    <span className="text-white/25">·</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        switchLocale("en");
+                        setOpen(false);
+                      }}
+                      className={locale === "en" ? "text-sodium" : "text-white/50"}
+                    >
+                      English (EN)
+                    </button>
+                  </div>
+
+                  <a
+                    href={ORDER}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    className="flex justify-center border border-white bg-white px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-black"
+                  >
+                    {t("orderMobile")}
+                  </a>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>,
@@ -218,7 +281,6 @@ export default function Header() {
   );
 }
 
-/** Lista de linkuri de pe desktop, cu linia sodium sub sectiunea sau pagina activa. */
 function NavList({
   items,
   isActive,

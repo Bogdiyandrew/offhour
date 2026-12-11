@@ -1,20 +1,32 @@
+import { getTranslations } from "next-intl/server";
 import SiteLink from "@/components/SiteLink";
 import FooterWordmark from "@/components/FooterWordmark";
-import { HANDLE, INSTAGRAM, NAV, TIKTOK } from "@/lib/site";
+import { HANDLE, INSTAGRAM, TIKTOK } from "@/lib/site";
 
 const SOCIAL = [
   { href: INSTAGRAM, label: "Instagram" },
   { href: TIKTOK, label: "TikTok" },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("Footer");
+  const tNav = await getTranslations("Nav");
+
+  const nav = [
+    { href: "/#colectie", label: tNav("colectie") },
+    { href: "/despre", label: tNav("despre") },
+    { href: "/contact", label: tNav("contact") },
+    { href: "/#atelier", label: tNav("atelier") },
+    { href: "/#faq", label: tNav("faq") },
+  ];
+
   return (
     <footer className="overflow-hidden border-t border-white/10 bg-black">
       <div className="mx-auto max-w-7xl px-6 pt-16 lg:px-8 lg:pt-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          <nav aria-label="Secțiuni" className="lg:col-span-4">
+          <nav aria-label={t("navAriaLabel")} className="lg:col-span-4">
             <ul className="space-y-3 text-sm">
-              {NAV.map((n) => (
+              {nav.map((n) => (
                 <li key={n.href}>
                   <SiteLink
                     href={n.href}
@@ -43,9 +55,7 @@ export default function Footer() {
           </ul>
 
           <p className="max-w-[46ch] text-xs leading-relaxed text-white/40 sm:col-span-2 lg:col-span-4">
-            Ceasurile Off Hour folosesc module Casio G-Shock originale, cu carcasă, brățară și
-            cadran aftermarket. Off Hour nu este afiliat și nu este aprobat de Casio. G-Shock
-            este marcă înregistrată Casio Computer Co., Ltd.
+            {t("disclaimer")}
           </p>
         </div>
 
@@ -54,7 +64,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Numele brandului, cat tot ecranul, taiat jos. Literele urca cand ajungi aici. */}
       <FooterWordmark text="Off Hour" />
     </footer>
   );

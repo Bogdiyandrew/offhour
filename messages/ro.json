@@ -1,0 +1,273 @@
+{
+  "Metadata": {
+    "defaultTitle": "OFF HOUR | Custom Frosted G-Shock",
+    "titleTemplate": "%s | OFF HOUR",
+    "description": "Casio G-Shock GA-2100 originale, montate manual în carcase și brățări din oțel inoxidabil cu finisaj frosted.",
+    "ogLocale": "ro_RO"
+  },
+  "Nav": {
+    "colectie": "Colectie",
+    "despre": "Despre noi",
+    "contact": "Contact",
+    "atelier": "Original vs. custom",
+    "faq": "Întrebări"
+  },
+  "Header": {
+    "navLeftAria": "Principal stânga",
+    "navRightAria": "Principal dreapta",
+    "mobileNavAria": "Mobil",
+    "logoAria": "Off Hour, prima pagină",
+    "orderDesktop": "Comandă",
+    "orderMobile": "Comandă pe Instagram",
+    "openMenuAria": "Deschide meniul",
+    "closeMenuAria": "Închide meniul"
+  },
+  "Hero": {
+    "eyebrow": "Custom G-Shock",
+    "lines": [
+      "Primul lucru",
+      "pe care îl",
+      "observă la tine"
+    ],
+    "sub": "Un G-Shock original, îmbrăcat în carcasă și brățară de oțel cu finisaj frosted.",
+    "imageAlt": "Ceas Off Hour negru, cu finisaj frosted, ținut pe o mănușă albă",
+    "cta": "Vezi ceasul"
+  },
+  "Product": {
+    "name": "Nightfall Edition",
+    "price": "1.299 lei",
+    "priceValue": 1299,
+    "priceCurrency": "RON",
+    "stock": "O singură bucată disponibilă",
+    "intro": "Complet negru: carcasă, brățară și cadran. Oțelul e sablat fin, așa că nu face reflexii. De la distanță pare mat și discret, iar de aproape vezi granulația pe fiecare za.",
+    "cta": "Comandă ceasul",
+    "disclaimer": "Off Hour nu este afiliat și nu este aprobat de Casio.",
+    "ldDescription": "Casio G-Shock GA-2100 original, cu carcasă și brățară din oțel inoxidabil cu finisaj frosted negru. {intro}",
+    "galleryAria": "Alege fotografia sau clipul",
+    "videoClipPrefix": "Clip: {alt}",
+    "videoAlt": "Nightfall Edition la încheietură, rotit ca să se vadă brățara și închizătoarea",
+    "photosAlt": [
+      "Nightfall Edition în întuneric, cu limbile luminescente verzi",
+      "Nightfall Edition purtat la mână, în mașină",
+      "Brățara din oțel frosted și închizătoarea ascunsă",
+      "Ceasul în cutia originală Casio, cu cardurile de garanție și manualul",
+      "Capacul din spate original Casio GA-2100, cu gravura modulului 5611"
+    ],
+    "specs": [
+      {
+        "label": "Modul",
+        "value": "Casio G-Shock GA-2100 original (5611)"
+      },
+      {
+        "label": "Carcasă și brățară",
+        "value": "Oțel inoxidabil, finisaj frosted negru"
+      },
+      {
+        "label": "Cadran",
+        "value": "Custom, negru, fără logo"
+      },
+      {
+        "label": "Funcții",
+        "value": "Ora pe glob, cronometru, timer, alarme, iluminare LED"
+      },
+      {
+        "label": "Diametru carcasă",
+        "value": "44 mm"
+      },
+      {
+        "label": "Închidere",
+        "value": "Tip fluture, ascunsă"
+      }
+    ],
+    "details": [
+      {
+        "title": "Ce primești în cutie",
+        "body": [
+          "Ceasul Nightfall Edition, asamblat și reglat pe mărimea ta.",
+          "Cutia originală Casio G-Shock, cardurile de garanție și manualul.",
+          "O șurubelniță pentru scos zalele, ca să reglezi brățara pe mâna ta."
+        ]
+      },
+      {
+        "title": "Comandă și livrare",
+        "body": [
+          "Îmi scrii pe Instagram și, dacă vrei, îmi spui cât are încheietura ta ca să scurtez brățara.",
+          "În România: 50 lei avans, restul la curier. Livrare Sameday în 1–3 zile lucrătoare.",
+          "În afara României (UE): plata integrală înainte, transportul se calculează pe țară."
+        ]
+      }
+    ]
+  },
+  "Atelier": {
+    "titleLine1": "Același Casio",
+    "titleLine2": "Alt ceas.",
+    "before": {
+      "alt": "Casio G-Shock GA-2100 negru, de fabrică, cu carcasă din rășină",
+      "label": "GA-2100 de fabrică"
+    },
+    "after": {
+      "alt": "Același ceas transformat în Off Hour Nightfall Edition, cu carcasă și brățară din oțel frosted",
+      "label": "Nightfall Edition"
+    },
+    "sliderAriaLabel": "Compară GA-2100 de fabrică cu Nightfall Edition",
+    "quote": {
+      "text": "Fiecare minut pe care îl petreci supărat îți fură șaizeci de secunde de fericire de pe cadranul vieții.",
+      "author": "Ralph Waldo Emerson"
+    }
+  },
+  "Faq": {
+    "heading": "Întrebări",
+    "items": [
+      {
+        "q": "Cum comand și cum plătesc?",
+        "a": [
+          "Îmi scrii pe Instagram la @offhour.ro. Stabilim adresa și, dacă vrei, mărimea brățării.",
+          "În România: plătești 50 lei avans prin transfer, iar restul la curier, când primești coletul. Avansul acoperă transportul dus-întors dacă coletul e refuzat.",
+          "În afara României (UE): plata se face integral înainte, prin transfer bancar sau Revolut. Ceasul pleacă după ce văd banii în cont."
+        ]
+      },
+      {
+        "q": "Unde livrezi și cât durează?",
+        "a": [
+          "În România, prin Sameday. Îl trimit în 1–3 zile lucrătoare de la confirmarea comenzii și ajunge de obicei a doua zi după expediere.",
+          "În Uniunea Europeană, prin curier internațional. Costul transportului depinde de țară, așa că scrie-mi și îți spun exact cât costă înainte să plătești.",
+          "Primești numărul AWB pe Instagram, ca să știi unde e coletul."
+        ]
+      },
+      {
+        "q": "E un Casio adevărat?",
+        "a": [
+          "Da. Pornesc de la un G-Shock GA-2100 nou, cu cutie și acte. Modulul (mecanismul, afișajul, toate funcțiile) și capacul din spate cu gravura Casio rămân originale.",
+          "Ce schimb eu: carcasa și brățara, acum din oțel inoxidabil, și cadranul."
+        ]
+      },
+      {
+        "q": "Se potrivește pe încheietura mea?",
+        "a": [
+          "Brățara se scurtează scoțând zale. Dacă îmi spui cât are încheietura ta, o scurtez eu înainte să-l trimit. Zalele scoase vin în cutie, în caz că vrei brățara mai largă.",
+          "Ca să-ți măsori încheietura, înfășoară o fâșie de hârtie sau un cablu, fă un semn unde se întâlnește și măsoară cu o riglă. Sau măsoară brățara unui ceas pe care îl porți deja.",
+          "În cutie primești și o șurubelniță, ca să reglezi brățara singur oricând."
+        ]
+      },
+      {
+        "q": "Și dacă nu-mi place când îl primesc?",
+        "a": [
+          "Dacă îl primești și nu e ce te așteptai, scrie-mi în 14 zile și stabilim returul. Ceasul trebuie să se întoarcă așa cum a plecat, cu cutia și tot ce era în ea."
+        ]
+      },
+      {
+        "q": "Pot să înot cu el?",
+        "a": [
+          "Nu. Modulul are din fabrică 20 BAR, dar la montaj carcasa se deschide, așa că nu pot garanta etanșeitatea inițială.",
+          "Rezistă la ploaie, stropi și spălat pe mâini. Nu e pentru înot, duș sau scufundare."
+        ]
+      },
+      {
+        "q": "Pot să-mi fac unul personalizat?",
+        "a": [
+          "Da. Putem schimba cadranul, culoarea și finisajul carcasei sau brățara, în funcție de piesele pe care le pot aduce.",
+          "Scrie-mi pe Instagram la @offhour.ro ce ai în minte. Îți spun ce se poate, cât costă și în cât timp e gata, înainte să plătești ceva."
+        ]
+      },
+      {
+        "q": "Oferi garanție?",
+        "a": [
+          "Fiecare ceas pleacă cu garanție pe manoperă. Dacă ceva nu e în regulă cu montajul, scrie-mi și rezolv."
+        ]
+      }
+    ]
+  },
+  "Footer": {
+    "navAriaLabel": "Secțiuni",
+    "disclaimer": "Ceasurile Off Hour folosesc module Casio G-Shock originale, cu carcasă, brățară și cadran aftermarket. Off Hour nu este afiliat și nu este aprobat de Casio. G-Shock este marcă înregistrată Casio Computer Co., Ltd."
+  },
+  "ContactPage": {
+    "meta": {
+      "title": "Contact",
+      "description": "Comenzi și întrebări despre ceasurile Off Hour, pe Instagram sau TikTok."
+    },
+    "headingLine1": "Scrie-mi",
+    "headingLine2": "direct.",
+    "intro": "Pentru orice problemă, scrie-mi pe TikTok sau pe Instagram și îți voi răspunde în cel mai scurt timp.",
+    "topicsEyebrow": "Despre ce îmi scrii",
+    "topics": [
+      {
+        "eyebrow": "Comandă sau rezervare",
+        "body": "Spune-mi ce model vrei și, dacă știi, circumferința încheieturii, ca să scurtez brățara dinainte. Dacă nu, primești o șurubelniță în cutie și o reglezi singur. Îți trimit poze sau video cu ceasul înainte să plece prin curier."
+      },
+      {
+        "eyebrow": "O altă configurație",
+        "body": "Cadranul, limbile cu lumen, carcasa și brățara se pot combina și altfel pe baza GA-2100. Scrie-mi pe scurt ce ai în minte și îți spun ce piese pot aduce."
+      },
+      {
+        "eyebrow": "Ceva nu e în regulă",
+        "body": "Dacă vreodată ceva nu funcționează cum trebuie la ceas, spune-mi. Caut piesa, îl repar sau îl reconstruiesc de la zero. Nu există termen limită pentru asta."
+      }
+    ],
+    "emailNote": "Pentru orice nu încape într-un mesaj.",
+    "details": [
+      {
+        "label": "Atelier",
+        "lines": ["{city}, România"]
+      },
+      {
+        "label": "Livrare",
+        "lines": [
+          "România: Sameday, în toată țara, 1–3 zile lucrătoare",
+          "Uniunea Europeană: curier internațional, costul depinde de țară"
+        ]
+      },
+      {
+        "label": "Plată",
+        "lines": [
+          "România: 50 lei avans, restul la livrare",
+          "Uniunea Europeană: integral înainte, prin transfer bancar sau Revolut"
+        ]
+      }
+    ]
+  },
+  "DesprePage": {
+    "meta": {
+      "title": "Despre noi",
+      "description": "Off Hour a început cu un singur G-Shock, făcut pentru uz propriu, în {city}. Acum fiecare ceas e montat de mână, unul câte unul."
+    },
+    "eyebrow": "Despre noi · {city}",
+    "headingLine1": "Am început",
+    "headingLine2": "cu unul pentru mine.",
+    "introParagraphs": [
+      "Primul Off Hour nu era de vânzare. Voiam un G-Shock care să arate altfel decât cele din vitrină, așa că am luat un GA-2100, l-am desfăcut și l-am montat într-o carcasă de oțel.",
+      "Când oamenii au început să mă întrebe de unde îl am, am înțeles că nu sunt singurul care vrea așa ceva. Acum le fac și pentru alții."
+    ],
+    "imageAlt": "Nightfall Edition purtat la mână, în mașină, seara",
+    "whyTitleLine1": "De ce",
+    "whyTitleLine2": "Off Hour",
+    "whyParagraphs": [
+      "„Off hours” înseamnă orele de după program. Ziua de muncă aparține altcuiva, dar timpul de după ea e singurul care e cu adevărat al tău: drumul spre casă, o ieșire în oraș, o tură cu mașina noaptea...",
+      "Ceasurile astea sunt făcute pentru orele alea. Nu ca să afli cât e ceasul, pentru asta ai telefonul, ci ca să porți ceva ales de tine."
+    ],
+    "howTitle": "Cum lucrez",
+    "steps": [
+      {
+        "title": "Baza e un Casio adevărat",
+        "body": "Pornesc de la un G-Shock GA-2100 cumpărat nou, cu cutie și acte. Modulul și capacul din spate rămân exact cum au ieșit din fabrică."
+      },
+      {
+        "title": "Restul îl schimb eu",
+        "body": "Carcasa și brățara din rășină pleacă, în locul lor vin oțel inoxidabil cu finisaj frosted și un cadran fără logo."
+      },
+      {
+        "title": "Pleacă doar dacă l-aș purta eu",
+        "body": "Verific fiecare buton și fiecare funcție înainte să-l împachetez. Dacă îmi spui cât are încheietura ta, scurtez brățara înainte să-l trimit. Dacă nu, primești în cutie o șurubelniță și o scurtezi singur în două minute."
+      }
+    ],
+    "cta": "Vezi Nightfall Edition"
+  },
+  "NotFound": {
+    "metaTitle": "Pagina nu există",
+    "headingLine1": "Pagina asta",
+    "headingLine2": "nu există.",
+    "description": "Linkul e greșit sau pagina a fost mutată. Ceasul e tot unde l-ai lăsat.",
+    "ctaPrimary": "Vezi ceasul",
+    "ctaSecondary": "Prima pagină"
+  }
+}
