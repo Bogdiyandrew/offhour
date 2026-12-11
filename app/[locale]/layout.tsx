@@ -44,6 +44,13 @@ export async function generateMetadata({
     },
     description: t("description"),
     applicationName: "Off Hour",
+    icons: {
+      icon: [
+        { url: "/icon.png", type: "image/png", sizes: "96x96" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: "/icon.png",
+    },
     alternates: {
       canonical: isEn ? "/en" : "/",
       languages: {

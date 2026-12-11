@@ -5,8 +5,7 @@ index la site tot ce trebuie
 
 logo de verificat 
 
-DE FACUT IN LIMBA ENGLEZA SI PLUS DE TESTAT CU VPN SI PLUS DE luat cumva datele de la cel care intra sa vada din ce locatie vine astfel incat sa il redirectioneze pe en
-
+    
 linkul offhour.ro în bio pe Instagram și TikTok;
 (termeni si conditii)
 
