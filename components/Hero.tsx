@@ -10,7 +10,8 @@ import ScrollLink from "@/components/ScrollLink";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Doua poze: 16:9 pe desktop, 9:16 pe telefon. Browserul o descarca doar pe cea potrivita.
+// Doua poze: 16:9 pe desktop, 9:16 (mai intunecata) pe telefon.
+// Browserul o descarca doar pe cea potrivita.
 const HERO_ALT = "Ceas Off Hour negru, cu finisaj frosted, purtat la încheietură";
 const {
   props: { srcSet: desktopSrcSet },
@@ -25,7 +26,7 @@ const {
   props: { srcSet: mobileSrcSet, ...heroImg },
 } = getImageProps({
   alt: HERO_ALT,
-  src: "/hero-mobile.jpg",
+  src: "/hero-mobile-dark.jpg",
   width: 1080,
   height: 1920,
   sizes: "100vw",
@@ -123,11 +124,12 @@ export default function Hero() {
       data-hero
       className="group relative isolate flex min-h-[var(--hero-h,100lvh)] items-end overflow-hidden bg-black"
     >
-      {/* Poza: pe telefon sus (9:16), pe desktop impinsa spre dreapta (16:9).
+      {/* Poza. Telefon: pe tot ecranul, ca un poster (pe ecrane scurte coboara putin,
+          ca ceasul sa nu intre sub titlu). Desktop: impinsa spre dreapta.
           Doua straturi: unul pentru intrare (photo), unul pentru zoom-ul la scroll (zoom). */}
       <div
         data-hero-photo
-        className="absolute inset-x-0 top-0 -z-10 h-[64%] overflow-hidden lg:inset-y-0 lg:left-[26%] lg:right-[-10%] lg:h-auto"
+        className="absolute inset-0 -z-10 overflow-hidden group-data-[short=1]:translate-y-[12%] lg:inset-y-0 lg:left-[26%] lg:right-[-10%] lg:group-data-[short=1]:translate-y-0"
       >
         <div data-hero-zoom className="absolute inset-0 will-change-transform">
           <picture>
@@ -139,41 +141,46 @@ export default function Hero() {
               alt={HERO_ALT}
               loading="eager"
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_45%] lg:object-[50%_50%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_50%] [mask-image:linear-gradient(to_bottom,transparent,black_16%)] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
             />
           </picture>
         </div>
       </div>
 
-      <div className="absolute inset-x-0 top-0 -z-10 h-[64%] bg-[linear-gradient(to_top,#0E1013_0%,rgba(14,16,19,0.6)_22%,rgba(14,16,19,0)_50%)] lg:hidden" />
+      {/* Telefon: umbra sus (sub titlu) si jos (sub buton). Mijlocul ramane liber pentru ceas. */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(14,16,19,0.92)_0%,rgba(14,16,19,0.7)_28%,rgba(14,16,19,0)_45%),linear-gradient(to_top,#0E1013_0%,rgba(14,16,19,0.85)_18%,rgba(14,16,19,0)_34%)] lg:hidden" />
+      {/* Desktop: stanga neagra sub text, se deschide spre ceas */}
       <div className="absolute inset-0 -z-10 hidden lg:block bg-[linear-gradient(to_right,#0E1013_26%,rgba(14,16,19,0.8)_36%,rgba(14,16,19,0.1)_60%,rgba(14,16,19,0.3)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/3 lg:block bg-gradient-to-t from-black to-transparent" />
 
-      <div data-hero-fade className="w-full">
+      <div data-hero-fade className="w-full self-stretch lg:self-auto">
+        {/* Telefon: coloana pe toata inaltimea, titlul sus, butonul jos. Desktop: totul jos, ca inainte. */}
         <div
           data-hero-content
-          className="invisible mx-auto w-full max-w-7xl px-6 pb-[calc(2rem+var(--hero-gap,0px))] pt-28 lg:px-8 lg:pb-28 lg:pt-36"
+          className="invisible mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-6 pb-[calc(2rem+var(--hero-gap,0px))] pt-28 lg:block lg:h-auto lg:px-8 lg:pb-28 lg:pt-36"
         >
-          <p
-            data-hero-eyebrow
-            className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white/70 sm:block"
-          >
-            {t("eyebrow")}
-          </p>
+          <div>
+            <p
+              data-hero-eyebrow
+              className="mb-5 hidden text-[11px] font-medium uppercase tracking-[0.35em] text-white/70 sm:block"
+            >
+              {t("eyebrow")}
+            </p>
 
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,min(13.5vw,calc(var(--hero-svh,100svh)*0.072)),4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
-            {lines.map((l, i) => (
-              <span
-                key={i}
-                className={`-my-[0.14em] block overflow-hidden py-[0.14em] ${i === 1 ? "mt-[0.12em]" : ""}`}
-              >
-                <span data-hero-line className={`block whitespace-nowrap ${l.dim ? "text-white/40" : ""}`}>
-                  {l.text}
+            <h1 className="mt-2 font-[family-name:var(--font-display)] text-[clamp(2.4rem,min(13.5vw,calc(var(--hero-svh,100svh)*0.072)),4.25rem)] font-bold uppercase leading-[0.92] tracking-tight text-white lg:mt-0 lg:text-[clamp(2.75rem,min(7vw,11vh),6.5rem)]">
+              {lines.map((l, i) => (
+                <span
+                  key={i}
+                  className={`-my-[0.14em] block overflow-hidden py-[0.14em] ${i === 1 ? "mt-[0.12em]" : ""}`}
+                >
+                  <span data-hero-line className={`block whitespace-nowrap ${l.dim ? "text-white/40" : ""}`}>
+                    {l.text}
+                  </span>
+                  {i < lines.length - 1 && " "}
                 </span>
-                {i < lines.length - 1 && " "}
-              </span>
-            ))}
-          </h1>
+              ))}
+            </h1>
+          </div>
 
           <div className="mt-8 max-w-lg lg:mt-10">
             <p data-hero-sub className="text-base leading-relaxed text-white/75 group-data-[short=1]:hidden">
