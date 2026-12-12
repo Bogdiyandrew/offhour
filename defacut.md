@@ -5,9 +5,9 @@
 
 
 
-implementare video // DE FILMAT PENTRU HERO 
+DONE implementare video // DE FILMAT PENTRU HERO 
 
-TODO index la site tot ce trebuie
+DONE index la site tot ce trebuie
 
 
 DONE logo de verificat 
@@ -25,7 +25,7 @@ NOTE O pagină separată de produs (offhour.ro/nightfall-edition) are sens abia 
 
 
 
-
+TODO BANNERE GDRP DACA TREBUIESC DACA NU AM FIRMA
 
 
 NOTE index la site tot ce trebuie

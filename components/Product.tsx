@@ -76,46 +76,64 @@ export default function Product() {
     },
   };
 
-  useGSAP(
+    useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      const title = section.current?.querySelector<HTMLElement>("[data-product-title]");
+      const head = section.current?.querySelector<HTMLElement>("[data-product-head]");
+      if (!title || !head) return;
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const title = section.current?.querySelector("[data-product-title]");
-        const col = section.current?.querySelector("[data-product-head]");
-        if (!title || !col) return;
+      // Fara animatii: titlul apare direct
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        title.style.visibility = "visible";
+        return;
+      }
 
-        gsap.set("[data-product-char]", { yPercent: 110 });
-        gsap.set("[data-product-sweep]", { "--sweep": "-100%" });
-        gsap.set(title, { autoAlpha: 1 });
-
-        const tl = gsap.timeline({ paused: true });
-        tl.to("[data-product-char]", {
-          yPercent: 0,
-          duration: 1.1,
-          ease: "expo.out",
-          stagger: 0.035,
-        }).to(
+      // 1. literele urca din masca, pe rand
+      // 2. o lumina de felinar (sodium) trece peste titlu
+      // fromTo cu valori de start explicite, ca sa nu depinda de ce a ramas de la vizita trecuta
+      const tl = gsap.timeline({ paused: true });
+      tl.set(title, { autoAlpha: 1 })
+        .fromTo(
+          "[data-product-char]",
+          { yPercent: 110 },
+          { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.035 },
+        )
+        .fromTo(
           "[data-product-sweep]",
+          { "--sweep": "-100%" },
           { "--sweep": "200%", duration: 1.6, ease: "power2.inOut" },
           0.55,
         );
 
-        const io = new IntersectionObserver(
-          ([entry]) => {
-            if (!entry.isIntersecting) return;
-            tl.play();
-            io.disconnect();
-          },
-          { rootMargin: "0px 0px -15% 0px" },
-        );
-        io.observe(col);
-        return () => io.disconnect();
-      });
+      // Porneste cand titlul ajunge pe ecran. Verificam si manual (nu doar cu observer):
+      // cand revii pe pagina din alt link, Next o reafiseaza din cache si observer-ul poate rata momentul.
+      let done = false;
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) play();
+        },
+        { rootMargin: "0px 0px -15% 0px" },
+      );
+      const check = () => {
+        const r = head.getBoundingClientRect();
+        if (r.height > 0 && r.top < window.innerHeight * 0.85 && r.bottom > 0) play();
+      };
+      function play() {
+        if (done) return;
+        done = true;
+        tl.play();
+        io.disconnect();
+        window.removeEventListener("scroll", check);
+      }
+      io.observe(head);
+      window.addEventListener("scroll", check, { passive: true });
+      const raf = requestAnimationFrame(() => requestAnimationFrame(check));
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set("[data-product-title]", { autoAlpha: 1 });
-      });
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("scroll", check);
+        io.disconnect();
+      };
     },
     { scope: section },
   );
