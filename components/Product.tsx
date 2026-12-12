@@ -13,9 +13,9 @@ gsap.registerPlugin(useGSAP);
 const IN_STOCK = true;
 
 const PHOTO_SRCS = [
-  "/nightfall/06-intuneric.jpg",
-  "/nightfall/02-pe-mana.jpg",
-  "/nightfall/03-bratara.jpg",
+  "/nightfall/intuneric.png",
+  "/nightfall/mana.png",
+  "/nightfall/bratara.png",
   "/nightfall/04-set-complet.jpg",
   "/nightfall/05-capac-spate.jpg",
 ];

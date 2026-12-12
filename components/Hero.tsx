@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,6 +9,27 @@ import { useTranslations } from "next-intl";
 import ScrollLink from "@/components/ScrollLink";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+// Doua poze: 16:9 pe desktop, 9:16 pe telefon. Browserul o descarca doar pe cea potrivita.
+const HERO_ALT = "Ceas Off Hour negru, cu finisaj frosted, purtat la încheietură";
+const {
+  props: { srcSet: desktopSrcSet },
+} = getImageProps({
+  alt: HERO_ALT,
+  src: "/hero-desktop.jpg",
+  width: 1920,
+  height: 1080,
+  sizes: "84vw",
+});
+const {
+  props: { srcSet: mobileSrcSet, ...heroImg },
+} = getImageProps({
+  alt: HERO_ALT,
+  src: "/hero-mobile.jpg",
+  width: 1080,
+  height: 1920,
+  sizes: "100vw",
+});
 
 export default function Hero() {
   const t = useTranslations("Hero");
@@ -102,19 +123,25 @@ export default function Hero() {
       data-hero
       className="group relative isolate flex min-h-[var(--hero-h,100lvh)] items-end overflow-hidden bg-black"
     >
+      {/* Poza: pe telefon sus (9:16), pe desktop impinsa spre dreapta (16:9).
+          Doua straturi: unul pentru intrare (photo), unul pentru zoom-ul la scroll (zoom). */}
       <div
         data-hero-photo
         className="absolute inset-x-0 top-0 -z-10 h-[64%] overflow-hidden lg:inset-y-0 lg:left-[26%] lg:right-[-10%] lg:h-auto"
       >
         <div data-hero-zoom className="absolute inset-0 will-change-transform">
-          <Image
-            src="/hero-watch.jpg"
-            alt={t("imageAlt")}
-            fill
-            priority
-            sizes="(min-width: 1024px) 84vw, 100vw"
-            className="object-cover object-[50%_36%] lg:object-[50%_42%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
-          />
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={desktopSrcSet} sizes="84vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              {...heroImg}
+              srcSet={mobileSrcSet}
+              alt={HERO_ALT}
+              loading="eager"
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_45%] lg:object-[50%_50%] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
+            />
+          </picture>
         </div>
       </div>
 
